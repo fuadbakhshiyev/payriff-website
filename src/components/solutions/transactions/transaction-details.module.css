@@ -1,0 +1,61 @@
+/* Names glide in from the left and values from the right, meet, rest, then fade for the next round. */
+@media (prefers-reduced-motion: no-preference) {
+  .title,
+  .panel,
+  .name,
+  .value {
+    animation-duration: 7s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: backwards;
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+  .title {
+    --from: -54px;
+    animation-name: glide;
+  }
+  .panel {
+    animation-name: settle;
+    animation-delay: 0.1s;
+  }
+  .name {
+    --from: -96px;
+    animation-name: glide;
+  }
+  .value {
+    --from: 116px;
+    animation-name: glide;
+  }
+}
+
+@keyframes glide {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+  16%,
+  89% {
+    opacity: 1;
+    transform: none;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes settle {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  12%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

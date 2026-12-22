@@ -1,0 +1,102 @@
+.success {
+  opacity: 0;
+}
+
+/* Figma timeline (2.32s) slowed down so both states can be read. */
+@media (prefers-reduced-motion: no-preference) {
+  .form,
+  .confirm,
+  .success,
+  .icon,
+  .text {
+    animation-duration: 7.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+  .form {
+    animation-name: form;
+  }
+  .confirm {
+    animation-name: press;
+  }
+  .success {
+    animation-name: success;
+  }
+  .icon {
+    animation-name: icon;
+  }
+  .text {
+    animation-name: text;
+  }
+}
+
+@keyframes press {
+  0%,
+  26% {
+    background-color: #4dbdc6;
+    transform: none;
+  }
+  29% {
+    background-color: #45aab2;
+    transform: scale(0.96);
+  }
+  33%,
+  100% {
+    background-color: #4dbdc6;
+    transform: none;
+  }
+}
+@keyframes form {
+  0%,
+  35% {
+    opacity: 1;
+    transform: none;
+  }
+  42%,
+  93% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes success {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  47%,
+  88% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes icon {
+  0%,
+  41% {
+    transform: scale(0.3);
+    animation-timing-function: cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+  51%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes text {
+  0%,
+  43% {
+    opacity: 0;
+    transform: translateY(10px);
+    animation-timing-function: ease-out;
+  }
+  52%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
