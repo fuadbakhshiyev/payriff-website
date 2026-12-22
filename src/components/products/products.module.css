@@ -1,0 +1,202 @@
+/* Hero: phones and cards rise into place, then breathe slowly. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(140px);
+  }
+}
+@keyframes slideOut {
+  from {
+    opacity: 0;
+    transform: translate(-190px, 70px) rotate(-14deg);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(10px);
+  }
+}
+.rise,
+.slideOut {
+  animation-duration: 1.6s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: backwards;
+}
+.rise {
+  animation-name: rise;
+}
+.slideOut {
+  animation-name: slideOut;
+  animation-delay: 0.55s;
+}
+.late {
+  animation-delay: 0.25s;
+}
+.float {
+  animation-name: float;
+  animation-duration: 9s;
+  animation-delay: 1.8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.floatSlow {
+  animation-duration: 11s;
+}
+
+/* CityCard outline pattern */
+@keyframes sway {
+  from {
+    transform: translate(-22px, -14px) rotate(-0.8deg);
+  }
+  to {
+    transform: translate(22px, 16px) rotate(0.8deg);
+  }
+}
+.sway {
+  animation-name: sway;
+  animation-duration: 16s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* The figures are listed twice per half, so the strip never runs dry on wide screens. */
+.stats {
+  animation-duration: 90s;
+}
+
+/* Three cards open like a fan */
+.fan > * {
+  transition-property: rotate, translate;
+  transition-duration: 1.2s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fan[data-inview="false"] > * {
+  rotate: 0deg;
+}
+@media (min-width: 1024px) {
+  .fan[data-inview="false"] > :first-child {
+    translate: 60% 0;
+  }
+  .fan[data-inview="false"] > :last-child {
+    translate: -60% 0;
+  }
+}
+
+/* Mobile Number Binding: 8s loop */
+@keyframes digit {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  3%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes tick {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  5%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes press {
+  0%,
+  46%,
+  58%,
+  100% {
+    transform: none;
+    filter: none;
+  }
+  51% {
+    transform: scale(0.94);
+    filter: brightness(0.88);
+  }
+}
+.digit,
+.tick,
+.press {
+  animation-duration: 8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+.digit {
+  animation-name: digit;
+  animation-delay: calc(0.7s + var(--i) * 0.18s);
+}
+.tick {
+  animation-name: tick;
+}
+.press {
+  animation-name: press;
+}
+
+/* A light band passes over QR codes */
+@keyframes scan {
+  from {
+    transform: translateY(-40%);
+  }
+  to {
+    transform: translateY(40%);
+  }
+}
+.scan {
+  animation-name: scan;
+  animation-duration: 3.2s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes tilt {
+  from {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(4px) rotate(3deg);
+  }
+}
+.tilt {
+  animation-name: tilt;
+  animation-duration: 3.6s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .slideOut,
+  .float,
+  .sway,
+  .digit,
+  .tick,
+  .press,
+  .scan,
+  .tilt {
+    animation-name: none;
+  }
+  .scan {
+    display: none;
+  }
+  .fan > * {
+    transition-duration: 0s;
+  }
+}
