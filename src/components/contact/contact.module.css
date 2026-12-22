@@ -1,0 +1,16 @@
+.error {
+  animation-name: error-in;
+  animation-duration: 0.3s;
+  animation-timing-function: ease-out;
+}
+@keyframes error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .error {
+    animation-name: none;
+  }
+}
