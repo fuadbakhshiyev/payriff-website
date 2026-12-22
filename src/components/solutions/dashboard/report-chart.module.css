@@ -1,0 +1,51 @@
+/* Figma timeline (4.4s) stretched to 7s: bars grow one by one, the tooltip follows, all settle back. */
+@media (prefers-reduced-motion: no-preference) {
+  .bar,
+  .tooltip {
+    animation-duration: 7s;
+    animation-iteration-count: infinite;
+  }
+  .bar {
+    transform-origin: bottom;
+    animation-name: grow;
+    animation-fill-mode: backwards;
+  }
+  .tooltip {
+    animation-name: tooltip;
+  }
+}
+
+@keyframes grow {
+  0% {
+    transform: scaleY(0);
+    animation-timing-function: cubic-bezier(0.22, 0.9, 0.25, 1);
+  }
+  17%,
+  84% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.6, 1);
+  }
+  92%,
+  100% {
+    transform: scaleY(0);
+  }
+}
+@keyframes tooltip {
+  0%,
+  22% {
+    opacity: 0;
+    transform: translateY(6px);
+    animation-timing-function: ease-out;
+  }
+  30%,
+  82% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
