@@ -274,7 +274,7 @@ On desktop they all have `LiveWaves` in the background (`public/solutions/shared
 | Payout | Bank and card selection | `useCycle`, 7 × 1.2 |
 | Wallet | The cursor visits the merchants | `useCycle`, 4 × 2 |
 | Delivery PayLink | The cursor clicks the pin; the courier follows the route | CSS, 6; 9 |
-| Terminal Payments | Messages arrive; a number is entered on the keypad and the payment completes | `useCycle`, 5 × 1.3; 7 × 1 |
+| Terminal Payments | Messages arrive; the terminal assembles key by key and ends with a check mark | `useCycle`, 5 × 1.3; 7 × 1 |
 
 ## 5. Reduced motion
 
