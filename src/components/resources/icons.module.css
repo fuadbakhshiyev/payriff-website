@@ -1,0 +1,1741 @@
+/* Layer motion of the resource icons, from the Figma timelines.
+   Figma loops them every 2–3s; here the entrance keeps its speed and then rests, 6s in all. */
+.stage {
+  --spring-1: linear(0, 0.0765, 0.2686, 0.5192, 0.7771, 1.0028, 1.1714, 1.2727, 1.3088, 1.2907, 1.2348, 1.1586, 1.0784, 1.0069, 0.9523, 0.9184, 0.9049, 0.9087, 0.9248, 0.9479, 0.9728, 0.9954, 1.013, 1.0243, 1.0292, 1.0286, 1.024, 1.017, 1.0093, 1.0022, 0.9965, 0.9928, 0.9911, 0.9911, 0.9924, 0.9944, 0.9968, 0.9991, 1.0009, 1.0021, 1.0027, 1.0028, 1.0024, 1.0018, 1.0011, 1.0004, 0.9998, 0.9994, 0.9992, 0.9991, 0.9992);
+  --spring-2: linear(0, 0.2201, 0.7134, 1.2053, 1.4894, 1.4977, 1.295, 1.0184, 0.8024, 0.7228, 0.7793, 0.9145, 1.0523, 1.134, 1.1393, 1.0847, 1.0081, 0.947, 0.9232, 0.9376, 0.9746, 1.0132, 1.0367, 1.0389, 1.0243, 1.0031, 0.9858, 0.9787, 0.9824, 0.9925, 1.0033, 1.01, 1.0109, 1.007, 1.0011, 0.9962, 0.9941, 0.995, 0.9978, 1.0008, 1.0027, 1.003, 1.002, 1.0004, 0.999, 0.9984, 0.9986, 0.9994, 1.0002, 1.0007, 1.0008);
+  --spring-3: linear(0, 0.0391, 0.14, 0.2792, 0.4368, 0.5961, 0.7449, 0.8748, 0.9809, 1.0613, 1.1167, 1.1492, 1.1623, 1.1599, 1.1463, 1.1252, 1.1001, 1.074, 1.049, 1.0267, 1.0081, 0.9937, 0.9834, 0.977, 0.9739, 0.9736, 0.9753, 0.9784, 0.9824, 0.9866, 0.9908, 0.9946, 0.9978, 1.0004, 1.0022, 1.0035, 1.0041, 1.0043, 1.0041, 1.0037, 1.0031, 1.0024, 1.0017, 1.0011, 1.0005, 1.0001, 0.9997, 0.9995, 0.9993, 0.9993, 0.9993);
+  --spring-4: linear(0, 0.0985, 0.342, 0.6483, 0.9442, 1.1767, 1.3179, 1.364, 1.3302, 1.2427, 1.1314, 1.0233, 0.9377, 0.8853, 0.8675, 0.8791, 0.9105, 0.9509, 0.9904, 1.0219, 1.0414, 1.0482, 1.0443, 1.033, 1.0183, 1.0039, 0.9923, 0.9851, 0.9825, 0.9838, 0.9878, 0.9932, 0.9984, 1.0027, 1.0054, 1.0064, 1.0059, 1.0045, 1.0025, 1.0006, 0.9991, 0.9981, 0.9977, 0.9978, 0.9983, 0.9991, 0.9998, 1.0003, 1.0007, 1.0008, 1.0008);
+  --spring-5: linear(0, 0.0339, 0.1216, 0.2437, 0.3833, 0.5271, 0.6646, 0.7885, 0.8944, 0.9799, 1.0448, 1.0902, 1.1181, 1.1312, 1.1325, 1.1249, 1.1111, 1.0937, 1.0747, 1.0558, 1.038, 1.0224, 1.0093, 0.999, 0.9914, 0.9863, 0.9834, 0.9823, 0.9826, 0.984, 0.986, 0.9885, 0.991, 0.9935, 0.9958, 0.9977, 0.9993, 1.0006, 1.0014, 1.002, 1.0023, 1.0024, 1.0023, 1.002, 1.0017, 1.0014, 1.0011, 1.0007, 1.0005, 1.0002, 1);
+  --spring-6: linear(0, 0.0163, 0.0587, 0.1189, 0.1902, 0.2676, 0.3468, 0.4251, 0.5002, 0.5707, 0.6356, 0.6944, 0.7469, 0.7931, 0.8334, 0.8681, 0.8975, 0.9223, 0.9428, 0.9596, 0.9731, 0.9839, 0.9922, 0.9986, 1.0033, 1.0067, 1.0089, 1.0103, 1.0109, 1.0111, 1.0109, 1.0104, 1.0097, 1.0089, 1.008, 1.0071, 1.0063, 1.0054, 1.0047, 1.004, 1.0033, 1.0027, 1.0022, 1.0018, 1.0014, 1.0011, 1.0008, 1.0006, 1.0004, 1.0003, 1.0002);
+  --spring-7: linear(0, 0.0184, 0.0664, 0.1344, 0.2148, 0.3015, 0.3897, 0.476, 0.5578, 0.6335, 0.702, 0.7628, 0.8159, 0.8614, 0.8997, 0.9314, 0.9571, 0.9775, 0.9933, 1.0052, 1.0137, 1.0195, 1.0231, 1.0249, 1.0254, 1.0248, 1.0236, 1.0218, 1.0197, 1.0175, 1.0153, 1.0131, 1.011, 1.0091, 1.0074, 1.0059, 1.0046, 1.0034, 1.0025, 1.0017, 1.001, 1.0005, 1.0001, 0.9998, 0.9996, 0.9995, 0.9994, 0.9994, 0.9994, 0.9994, 0.9994);
+  --spring-8: linear(0, 0.0655, 0.2312, 0.4513, 0.6845, 0.8984, 1.0711, 1.1915, 1.2576, 1.2749, 1.2535, 1.2058, 1.1444, 1.0805, 1.0225, 0.9764, 0.9448, 0.9281, 0.9245, 0.9313, 0.945, 0.9621, 0.9796, 0.9953, 1.0076, 1.0158, 1.02, 1.0207, 1.0186, 1.0147, 1.0099, 1.0051, 1.0009, 0.9976, 0.9955, 0.9944, 0.9943, 0.995, 0.9961, 0.9974, 0.9987, 0.9999, 1.0007, 1.0013, 1.0015, 1.0015, 1.0014, 1.001, 1.0007, 1.0003, 1);
+  --spring-9: linear(0, 0.0152, 0.0546, 0.1107, 0.1771, 0.2494, 0.3236, 0.3973, 0.4684, 0.5356, 0.598, 0.655, 0.7066, 0.7526, 0.7933, 0.829, 0.8599, 0.8865, 0.9092, 0.9283, 0.9443, 0.9576, 0.9685, 0.9774, 0.9845, 0.9901, 0.9945, 0.9979, 1.0004, 1.0022, 1.0035, 1.0043, 1.0048, 1.005, 1.005, 1.0049, 1.0046, 1.0043, 1.004, 1.0036, 1.0032, 1.0029, 1.0025, 1.0022, 1.0019, 1.0016, 1.0014, 1.0011, 1.0009, 1.0008, 1.0006);
+  --spring-10: linear(0, 0.0143, 0.0514, 0.1041, 0.1667, 0.2346, 0.3047, 0.3744, 0.442, 0.5061, 0.5661, 0.6213, 0.6717, 0.7171, 0.7578, 0.7938, 0.8256, 0.8533, 0.8775, 0.8983, 0.9161, 0.9314, 0.9443, 0.9552, 0.9643, 0.9719, 0.9781, 0.9833, 0.9874, 0.9908, 0.9935, 0.9956, 0.9973, 0.9986, 0.9995, 1.0003, 1.0008, 1.0011, 1.0013, 1.0015, 1.0015, 1.0015, 1.0015, 1.0014, 1.0013, 1.0012, 1.0011, 1.001, 1.0009, 1.0008, 1.0007);
+  --spring-11: linear(0, 0.0202, 0.0728, 0.1473, 0.2349, 0.329, 0.4242, 0.5165, 0.6032, 0.6824, 0.753, 0.8145, 0.867, 0.9109, 0.9466, 0.975, 0.9969, 1.0132, 1.0247, 1.0322, 1.0365, 1.0383, 1.0381, 1.0365, 1.0339, 1.0307, 1.0272, 1.0235, 1.0199, 1.0165, 1.0133, 1.0105, 1.008, 1.0059, 1.004, 1.0025, 1.0014, 1.0004, 0.9997, 0.9992, 0.9989, 0.9986, 0.9985, 0.9985, 0.9986, 0.9987, 0.9988, 0.9989, 0.999, 0.9992, 0.9993);
+  --spring-12: linear(0, 0.0157, 0.0566, 0.1146, 0.1834, 0.258, 0.3347, 0.4106, 0.4837, 0.5525, 0.6161, 0.674, 0.7261, 0.7723, 0.8129, 0.8481, 0.8784, 0.9042, 0.9258, 0.9439, 0.9588, 0.9709, 0.9806, 0.9882, 0.9942, 0.9987, 1.0021, 1.0045, 1.0061, 1.0071, 1.0076, 1.0077, 1.0076, 1.0073, 1.0068, 1.0063, 1.0057, 1.0051, 1.0046, 1.004, 1.0035, 1.003, 1.0025, 1.0021, 1.0018, 1.0014, 1.0012, 1.0009, 1.0007, 1.0006, 1.0004);
+  --spring-13: linear(0, 0.0193, 0.0695, 0.1406, 0.2245, 0.3147, 0.4063, 0.4955, 0.5798, 0.6572, 0.7268, 0.7881, 0.841, 0.8858, 0.923, 0.9532, 0.9771, 0.9956, 1.0094, 1.0192, 1.0257, 1.0295, 1.0313, 1.0314, 1.0304, 1.0285, 1.0261, 1.0233, 1.0204, 1.0176, 1.0148, 1.0122, 1.0099, 1.0078, 1.006, 1.0044, 1.0031, 1.002, 1.0011, 1.0005, 0.9999, 0.9996, 0.9993, 0.9991, 0.999, 0.999, 0.999, 0.9991, 0.9991, 0.9992, 0.9993);
+  --spring-14: linear(0, 0.0177, 0.0636, 0.1288, 0.2059, 0.2892, 0.3743, 0.4577, 0.5373, 0.6112, 0.6785, 0.7388, 0.7918, 0.8378, 0.8769, 0.9098, 0.937, 0.9591, 0.9767, 0.9904, 1.0008, 1.0084, 1.0137, 1.0171, 1.0191, 1.0199, 1.0198, 1.0191, 1.0179, 1.0164, 1.0148, 1.0131, 1.0114, 1.0098, 1.0083, 1.0069, 1.0056, 1.0045, 1.0036, 1.0027, 1.002, 1.0014, 1.001, 1.0006, 1.0003, 1.0001, 0.9999, 0.9998, 0.9997, 0.9996, 0.9996);
+  --spring-15: linear(0, 0.0188, 0.0679, 0.1374, 0.2195, 0.308, 0.3978, 0.4856, 0.5686, 0.6452, 0.7142, 0.7753, 0.8283, 0.8735, 0.9113, 0.9423, 0.9671, 0.9866, 1.0014, 1.0123, 1.0198, 1.0247, 1.0274, 1.0283, 1.0281, 1.0268, 1.025, 1.0227, 1.0202, 1.0177, 1.0152, 1.0128, 1.0106, 1.0085, 1.0068, 1.0052, 1.0039, 1.0028, 1.0018, 1.0011, 1.0005, 1, 0.9997, 0.9995, 0.9993, 0.9992, 0.9992, 0.9992, 0.9992, 0.9993, 0.9993);
+  --spring-16: linear(0, 0.0149, 0.0537, 0.1089, 0.1743, 0.2453, 0.3185, 0.3911, 0.4613, 0.5277, 0.5894, 0.646, 0.6973, 0.7432, 0.784, 0.8198, 0.851, 0.8779, 0.901, 0.9206, 0.9372, 0.951, 0.9624, 0.9719, 0.9795, 0.9857, 0.9906, 0.9944, 0.9973, 0.9996, 1.0012, 1.0024, 1.0031, 1.0036, 1.0038, 1.0039, 1.0039, 1.0037, 1.0035, 1.0032, 1.0029, 1.0027, 1.0024, 1.0021, 1.0018, 1.0016, 1.0014, 1.0012, 1.001, 1.0008, 1.0007);
+  --spring-17: linear(0, 0.0212, 0.0764, 0.1545, 0.2463, 0.3445, 0.4435, 0.5391, 0.6282, 0.7091, 0.7805, 0.8421, 0.8939, 0.9365, 0.9704, 0.9967, 1.0162, 1.03, 1.0389, 1.044, 1.0459, 1.0455, 1.0433, 1.04, 1.0359, 1.0314, 1.0269, 1.0224, 1.0182, 1.0144, 1.011, 1.008, 1.0055, 1.0034, 1.0018, 1.0005, 0.9995, 0.9988, 0.9983, 0.998, 0.9979, 0.9979, 0.998, 0.9981, 0.9983, 0.9985, 0.9987, 0.9989, 0.9991, 0.9993, 0.9995);
+  --spring-18: linear(0, 0.016, 0.0576, 0.1167, 0.1867, 0.2627, 0.3407, 0.4177, 0.4918, 0.5614, 0.6257, 0.684, 0.7363, 0.7826, 0.8231, 0.858, 0.8879, 0.9132, 0.9343, 0.9517, 0.966, 0.9774, 0.9865, 0.9935, 0.9988, 1.0028, 1.0056, 1.0075, 1.0086, 1.0092, 1.0093, 1.0091, 1.0087, 1.0082, 1.0075, 1.0068, 1.0061, 1.0054, 1.0047, 1.004, 1.0034, 1.0029, 1.0024, 1.002, 1.0016, 1.0013, 1.001, 1.0008, 1.0006, 1.0004, 1.0003);
+  --spring-19: linear(0, 0.0145, 0.0521, 0.1056, 0.169, 0.238, 0.309, 0.3797, 0.4481, 0.5129, 0.5735, 0.6292, 0.6798, 0.7255, 0.7662, 0.8022, 0.8338, 0.8613, 0.8851, 0.9056, 0.923, 0.9378, 0.9503, 0.9607, 0.9694, 0.9765, 0.9823, 0.987, 0.9908, 0.9938, 0.9962, 0.998, 0.9994, 1.0004, 1.0011, 1.0016, 1.0019, 1.0021, 1.0022, 1.0022, 1.0021, 1.002, 1.0019, 1.0017, 1.0016, 1.0014, 1.0013, 1.0011, 1.001, 1.0008, 1.0007);
+  overflow: hidden;
+  animation-name: stage;
+}
+.stage,
+.stage [class] {
+  animation-duration: 6s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+.stage [class] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Until the card is on screen the icon stands complete. */
+[data-inview="false"] .stage,
+[data-inview="false"] .stage [class] {
+  animation-name: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .stage [class] {
+    animation-name: none;
+  }
+}
+@keyframes stage {
+  0%, 93% {
+    animation-timing-function: ease-in-out;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes k291-opacity {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0.25;
+  }
+  4.333%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k291-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    scale: 0.72 1.32;
+  }
+  9.666% {
+    animation-timing-function: ease-in-out;
+    scale: 1.1 0.92;
+  }
+  18%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k291-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    translate: 0 -14px;
+  }
+  9.666% {
+    animation-timing-function: ease-in-out;
+    translate: 0 3px;
+  }
+  18%, 100% {
+    translate: 0 0px;
+  }
+}
+.l291 {
+  animation-name: k291-opacity, k291-scale, k291-translate;
+}
+@keyframes k294-opacity {
+  0% {
+    opacity: 0;
+  }
+  3% {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0;
+  }
+  6.333%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k294-rotate {
+  0% {
+    rotate: 18deg;
+  }
+  3% {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    rotate: 18deg;
+  }
+  12.666% {
+    animation-timing-function: ease-in-out;
+    rotate: -5deg;
+  }
+  20.334%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k294-scale {
+  0% {
+    scale: 0.45 1.55;
+  }
+  3% {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    scale: 0.45 1.55;
+  }
+  12.666% {
+    animation-timing-function: ease-in-out;
+    scale: 1.18 0.86;
+  }
+  20.334%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k294-translate {
+  0% {
+    translate: 0 -12px;
+  }
+  3% {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    translate: 0 -12px;
+  }
+  12.666% {
+    animation-timing-function: ease-in-out;
+    translate: 0 2.5px;
+  }
+  20.334%, 100% {
+    translate: 0 0px;
+  }
+}
+.l294 {
+  animation-name: k294-opacity, k294-rotate, k294-scale, k294-translate;
+}
+@keyframes k305-opacity {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    opacity: 0.2;
+  }
+  5.667% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    opacity: 0.75;
+  }
+  13.666%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k305-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    scale: 0.82 1.28;
+  }
+  15.334% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    scale: 0.94 1.1;
+  }
+  23%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k305-translate {
+  0% {
+    translate: 0 -13px;
+  }
+  3.667% {
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    translate: 0 -13px;
+  }
+  15.334% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    translate: 0 1.5px;
+  }
+  23%, 100% {
+    translate: 0 0px;
+  }
+}
+@keyframes k305-transform {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    transform: translateX(-2px);
+  }
+  12% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    transform: translateX(1.2px);
+  }
+  23%, 100% {
+    transform: translateX(0px);
+  }
+}
+.l305 {
+  animation-name: k305-opacity, k305-scale, k305-translate, k305-transform;
+}
+@keyframes k306-opacity {
+  0% {
+    opacity: 0;
+  }
+  3% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    opacity: 0;
+  }
+  7.667% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    opacity: 0.9;
+  }
+  14%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k306-scale {
+  0% {
+    scale: 0.48 1.3;
+  }
+  3% {
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    scale: 0.48 1.3;
+  }
+  14% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    scale: 1.08 0.9;
+  }
+  23.666%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k306-translate {
+  0% {
+    translate: 0 -12px;
+  }
+  3% {
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    translate: 0 -12px;
+  }
+  14% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    translate: 0 1.8px;
+  }
+  23.666%, 100% {
+    translate: 0 0px;
+  }
+}
+@keyframes k306-transform {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    transform: translateX(2.3px);
+  }
+  11% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    transform: translateX(-0.92px);
+  }
+  23.666%, 100% {
+    transform: translateX(0px);
+  }
+}
+.l306 {
+  animation-name: k306-opacity, k306-scale, k306-translate, k306-transform;
+}
+@keyframes k307-opacity {
+  0% {
+    opacity: 0;
+  }
+  5.667% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    opacity: 0;
+  }
+  10.334% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    opacity: 0.9;
+  }
+  16.666%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k307-scale {
+  0% {
+    scale: 0.48 1.3;
+  }
+  5.667% {
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    scale: 0.48 1.3;
+  }
+  16.666% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    scale: 1.08 0.9;
+  }
+  23.666%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k307-translate {
+  0% {
+    translate: 0 -17px;
+  }
+  5.667% {
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    translate: 0 -17px;
+  }
+  16.666% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    translate: 0 1.8px;
+  }
+  23.666%, 100% {
+    translate: 0 0px;
+  }
+}
+@keyframes k307-transform {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    transform: translateX(-2.3px);
+  }
+  13.666% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    transform: translateX(0.92px);
+  }
+  23.666%, 100% {
+    transform: translateX(0px);
+  }
+}
+.l307 {
+  animation-name: k307-opacity, k307-scale, k307-translate, k307-transform;
+}
+@keyframes k308-opacity {
+  0% {
+    opacity: 0;
+  }
+  8.334% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    opacity: 0;
+  }
+  13% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    opacity: 0.9;
+  }
+  19.334%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k308-scale {
+  0% {
+    scale: 0.48 1.3;
+  }
+  8.334% {
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    scale: 0.48 1.3;
+  }
+  19.334% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    scale: 1.08 0.9;
+  }
+  23.666%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k308-translate {
+  0% {
+    translate: 0 -22px;
+  }
+  8.334% {
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    translate: 0 -22px;
+  }
+  19.334% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    translate: 0 1.8px;
+  }
+  23.666%, 100% {
+    translate: 0 0px;
+  }
+}
+@keyframes k308-transform {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.18, 1);
+    transform: translateX(2.3px);
+  }
+  16.334% {
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    transform: translateX(-0.92px);
+  }
+  23.666%, 100% {
+    transform: translateX(0px);
+  }
+}
+.l308 {
+  animation-name: k308-opacity, k308-scale, k308-translate, k308-transform;
+}
+@keyframes k319-opacity {
+  0% {
+    opacity: 0;
+  }
+  5%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k319-scale {
+  0% {
+    animation-timing-function: var(--spring-1);
+    scale: 0.6;
+  }
+  23.334%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k319-translate {
+  0% {
+    animation-timing-function: var(--spring-1);
+    translate: 0 37.5px;
+  }
+  23.334%, 100% {
+    translate: 0 0px;
+  }
+}
+.l319 {
+  animation-name: k319-opacity, k319-scale, k319-translate;
+}
+@keyframes k320-opacity {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0;
+  }
+  10%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k320-scale {
+  0% {
+    scale: 0.3 0.8;
+  }
+  5% {
+    animation-timing-function: var(--spring-2);
+    scale: 0.3 0.8;
+  }
+  23.334%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k320-translate {
+  0% {
+    translate: -15px 0;
+  }
+  5% {
+    animation-timing-function: var(--spring-2);
+    translate: -15px 0;
+  }
+  21.666%, 100% {
+    translate: 0px 0;
+  }
+}
+.l320 {
+  animation-name: k320-opacity, k320-scale, k320-translate;
+}
+@keyframes k321-opacity {
+  0% {
+    opacity: 0;
+  }
+  6.667% {
+    opacity: 0;
+  }
+  11.666%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k321-rotate {
+  0% {
+    rotate: 45deg;
+  }
+  6.667% {
+    animation-timing-function: var(--spring-1);
+    rotate: 45deg;
+  }
+  28.334%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k321-scale {
+  0% {
+    scale: 0;
+  }
+  6.667% {
+    animation-timing-function: var(--spring-2);
+    scale: 0;
+  }
+  28.334%, 100% {
+    scale: 1;
+  }
+}
+.l321 {
+  animation-name: k321-opacity, k321-rotate, k321-scale;
+}
+@keyframes k322-opacity {
+  0% {
+    opacity: 0;
+  }
+  3.333% {
+    opacity: 0;
+  }
+  8.334%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k322-scale {
+  0% {
+    scale: 0.8 0.4;
+  }
+  3.333% {
+    animation-timing-function: var(--spring-1);
+    scale: 0.8 0.4;
+  }
+  25%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k322-translate {
+  0% {
+    translate: 0 28.125px;
+  }
+  3.333% {
+    animation-timing-function: var(--spring-3);
+    translate: 0 28.125px;
+  }
+  25%, 100% {
+    translate: 0 0px;
+  }
+}
+.l322 {
+  animation-name: k322-opacity, k322-scale, k322-translate;
+}
+@keyframes k333-opacity {
+  0% {
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+  }
+  3%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k333-rotate {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1);
+    rotate: 7deg;
+  }
+  7% {
+    animation-timing-function: ease-in-out;
+    rotate: -4deg;
+  }
+  11.666% {
+    animation-timing-function: ease-out;
+    rotate: 2deg;
+  }
+  19.666%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k333-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1);
+    scale: 0.72;
+  }
+  7% {
+    animation-timing-function: ease-in-out;
+    scale: 1.16;
+  }
+  11.666% {
+    animation-timing-function: ease-in-out;
+    scale: 0.93;
+  }
+  15.666% {
+    animation-timing-function: ease-out;
+    scale: 1.04;
+  }
+  19.666%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k333-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1);
+    translate: 0 -14px;
+  }
+  7% {
+    animation-timing-function: ease-in-out;
+    translate: 0 3px;
+  }
+  11.666% {
+    animation-timing-function: ease-in-out;
+    translate: 0 -4px;
+  }
+  15.666% {
+    animation-timing-function: ease-out;
+    translate: 0 1px;
+  }
+  19.666%, 100% {
+    translate: 0 0px;
+  }
+}
+.l333 {
+  animation-name: k333-opacity, k333-rotate, k333-scale, k333-translate;
+}
+@keyframes k336-opacity {
+  0% {
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+  }
+  4.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k336-rotate {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1);
+    rotate: 10deg;
+  }
+  9% {
+    animation-timing-function: ease-in-out;
+    rotate: -4deg;
+  }
+  13% {
+    animation-timing-function: ease-out;
+    rotate: 2deg;
+  }
+  18.666%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k336-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1);
+    scale: 0.76;
+  }
+  9% {
+    animation-timing-function: ease-in-out;
+    scale: 1.12;
+  }
+  13% {
+    animation-timing-function: ease-out;
+    scale: 0.96;
+  }
+  18.666%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k336-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1);
+    translate: -18px 6px;
+  }
+  9% {
+    animation-timing-function: ease-in-out;
+    translate: 4px -2px;
+  }
+  13% {
+    animation-timing-function: ease-out;
+    translate: -2px 1px;
+  }
+  18.666%, 100% {
+    translate: 0px 0px;
+  }
+}
+.l336 {
+  animation-name: k336-opacity, k336-rotate, k336-scale, k336-translate;
+}
+@keyframes k350-opacity {
+  0% {
+    opacity: 0;
+  }
+  1.333% {
+    opacity: 0;
+  }
+  3.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k350-translate {
+  0% {
+    translate: 0 33.75px;
+  }
+  1.333% {
+    animation-timing-function: var(--spring-4);
+    translate: 0 33.75px;
+  }
+  11.666%, 100% {
+    translate: 0 0px;
+  }
+}
+.l350 {
+  animation-name: k350-opacity, k350-translate;
+}
+@keyframes k351-opacity {
+  0% {
+    opacity: 0;
+  }
+  3.333% {
+    opacity: 0;
+  }
+  6.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k351-scale {
+  0% {
+    scale: 0;
+  }
+  3.333% {
+    animation-timing-function: var(--spring-1);
+    scale: 0;
+  }
+  14.166%, 100% {
+    scale: 1;
+  }
+}
+.l351 {
+  animation-name: k351-opacity, k351-scale;
+}
+@keyframes k352-opacity {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0;
+  }
+  7.5%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k352-translate {
+  0% {
+    translate: 26.25px 0;
+  }
+  5% {
+    animation-timing-function: var(--spring-1);
+    translate: 26.25px 0;
+  }
+  15.834%, 100% {
+    translate: 0px 0;
+  }
+}
+.l352 {
+  animation-name: k352-opacity, k352-translate;
+}
+@keyframes k353-opacity {
+  0% {
+    opacity: 0;
+  }
+  5.833% {
+    opacity: 0;
+  }
+  8.334%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k353-translate {
+  0% {
+    translate: -26.25px 0;
+  }
+  5.833% {
+    animation-timing-function: var(--spring-1);
+    translate: -26.25px 0;
+  }
+  16.666%, 100% {
+    translate: 0px 0;
+  }
+}
+.l353 {
+  animation-name: k353-opacity, k353-translate;
+}
+@keyframes k354-opacity {
+  0% {
+    opacity: 0;
+  }
+  2.5%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k354-translate {
+  0% {
+    animation-timing-function: var(--spring-4);
+    translate: 0 -33.75px;
+  }
+  10%, 100% {
+    translate: 0 0px;
+  }
+}
+.l354 {
+  animation-name: k354-opacity, k354-translate;
+}
+@keyframes k364-opacity {
+  0% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+  }
+  6.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k364-translate {
+  0% {
+    animation-timing-function: ease-out;
+    translate: 0 10px;
+  }
+  6.667%, 100% {
+    translate: 0 0px;
+  }
+}
+.l364 {
+  animation-name: k364-opacity, k364-translate;
+}
+@keyframes k365-opacity {
+  0% {
+    opacity: 0;
+  }
+  5.833% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+  }
+  10%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k365-scale {
+  0% {
+    scale: 0 1;
+  }
+  5.833% {
+    animation-timing-function: ease-out;
+    scale: 0 1;
+  }
+  10%, 100% {
+    scale: 1 1;
+  }
+}
+.l365 {
+  animation-name: k365-opacity, k365-scale;
+}
+@keyframes k366-opacity {
+  0% {
+    opacity: 0;
+  }
+  4.167% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+  }
+  8.334%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k366-scale {
+  0% {
+    scale: 0 1;
+  }
+  4.167% {
+    animation-timing-function: ease-out;
+    scale: 0 1;
+  }
+  8.334%, 100% {
+    scale: 1 1;
+  }
+}
+.l366 {
+  animation-name: k366-opacity, k366-scale;
+}
+@keyframes k367-opacity {
+  0% {
+    opacity: 0;
+  }
+  2.5% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+  }
+  6.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k367-scale {
+  0% {
+    scale: 0 1;
+  }
+  2.5% {
+    animation-timing-function: ease-out;
+    scale: 0 1;
+  }
+  6.667%, 100% {
+    scale: 1 1;
+  }
+}
+.l367 {
+  animation-name: k367-opacity, k367-scale;
+}
+@keyframes k551-scale {
+  0% {
+    animation-timing-function: var(--spring-5);
+    scale: 0.3 0.3;
+  }
+  13% {
+    animation-timing-function: var(--spring-6);
+    scale: 1.1 1.1;
+  }
+  16.667%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k551-translate {
+  0% {
+    animation-timing-function: var(--spring-5);
+    translate: 0 7px;
+  }
+  13% {
+    animation-timing-function: var(--spring-6);
+    translate: 0 -1px;
+  }
+  16.667%, 100% {
+    translate: 0 0px;
+  }
+}
+.l551 {
+  animation-name: k551-scale, k551-translate;
+}
+@keyframes k552-rotate {
+  0% {
+    animation-timing-function: var(--spring-7);
+    rotate: 0deg;
+  }
+  16.667%, 100% {
+    rotate: -360deg;
+  }
+}
+@keyframes k552-scale {
+  0% {
+    animation-timing-function: var(--spring-5);
+    scale: 0.3;
+  }
+  13% {
+    animation-timing-function: var(--spring-6);
+    scale: 1.1;
+  }
+  16.667%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k552-translate {
+  0% {
+    animation-timing-function: var(--spring-5);
+    translate: 6.65px 6.65px;
+  }
+  13% {
+    animation-timing-function: var(--spring-6);
+    translate: -0.95px -0.95px;
+  }
+  16.667%, 100% {
+    translate: 0px 0px;
+  }
+}
+.l552 {
+  animation-name: k552-rotate, k552-scale, k552-translate;
+}
+@keyframes k608-translate {
+  0% {
+    translate: 0 -50px;
+  }
+  6% {
+    animation-timing-function: var(--spring-8);
+    translate: 0 -50px;
+  }
+  20.333%, 100% {
+    translate: 0 0px;
+  }
+}
+.l608 {
+  animation-name: k608-translate;
+}
+@keyframes k609-translate {
+  0% {
+    translate: 0 -42px;
+  }
+  3% {
+    animation-timing-function: var(--spring-8);
+    translate: 0 -42px;
+  }
+  17.333%, 100% {
+    translate: 0 0px;
+  }
+}
+.l609 {
+  animation-name: k609-translate;
+}
+@keyframes k610-translate {
+  0% {
+    animation-timing-function: var(--spring-8);
+    translate: 0 -32px;
+  }
+  14.333%, 100% {
+    translate: 0 0px;
+  }
+}
+.l610 {
+  animation-name: k610-translate;
+}
+@keyframes k567-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1);
+    translate: -34px 0;
+  }
+  12.5%, 100% {
+    translate: 0px 0;
+  }
+}
+.l567 {
+  animation-name: k567-translate;
+}
+@keyframes k568-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1);
+    translate: 14px 0;
+  }
+  12.5%, 100% {
+    translate: 0px 0;
+  }
+}
+.l568 {
+  animation-name: k568-translate;
+}
+@keyframes k589-opacity {
+  0% {
+    opacity: 0;
+  }
+  3.333% {
+    animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
+    opacity: 0;
+  }
+  11.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k589-rotate {
+  0% {
+    rotate: 30deg;
+  }
+  3.333% {
+    animation-timing-function: cubic-bezier(0.05, 0.6, 0.1, 1);
+    rotate: 30deg;
+  }
+  18.333%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k589-translate {
+  0% {
+    translate: -6px 16px;
+  }
+  3.333% {
+    animation-timing-function: cubic-bezier(0.05, 0.6, 0.1, 1);
+    translate: -6px 16px;
+  }
+  18.333%, 100% {
+    translate: 0px 0px;
+  }
+}
+.l589 {
+  animation-name: k589-opacity, k589-rotate, k589-translate;
+}
+@keyframes k587-opacity {
+  0% {
+    animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
+    opacity: 0;
+  }
+  10%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k587-rotate {
+  0% {
+    animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
+    rotate: -8deg;
+  }
+  15%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k587-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
+    scale: 0.6;
+  }
+  15%, 100% {
+    scale: 1;
+  }
+}
+.l587 {
+  animation-name: k587-opacity, k587-rotate, k587-scale;
+}
+@keyframes k597-opacity {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity: 0;
+  }
+  7%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k597-rotate {
+  0% {
+    animation-timing-function: var(--spring-7);
+    rotate: 4deg;
+  }
+  12.667% {
+    animation-timing-function: var(--spring-9);
+    rotate: -1.5deg;
+  }
+  20% {
+    animation-timing-function: var(--spring-10);
+    rotate: 0.5deg;
+  }
+  27%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k597-scale {
+  0% {
+    animation-timing-function: var(--spring-11);
+    scale: 0.82;
+  }
+  12% {
+    animation-timing-function: var(--spring-12);
+    scale: 1.06;
+  }
+  19.667% {
+    animation-timing-function: var(--spring-10);
+    scale: 0.985;
+  }
+  27%, 100% {
+    scale: 1;
+  }
+}
+.l597 {
+  animation-name: k597-opacity, k597-rotate, k597-scale;
+}
+@keyframes k598-opacity {
+  0% {
+    opacity: 0;
+  }
+  3% {
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity: 0;
+  }
+  9.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k598-scale {
+  0% {
+    animation-timing-function: var(--spring-7);
+    scale: 0.72 1;
+  }
+  13.333% {
+    animation-timing-function: var(--spring-10);
+    scale: 1.05 1;
+  }
+  24.167%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k598-translate {
+  0% {
+    animation-timing-function: var(--spring-13);
+    translate: -10px 0;
+  }
+  12% {
+    animation-timing-function: var(--spring-9);
+    translate: 1.2px 0;
+  }
+  19% {
+    animation-timing-function: var(--spring-10);
+    translate: -0.3px 0;
+  }
+  25.833%, 100% {
+    translate: 0px 0;
+  }
+}
+.l598 {
+  animation-name: k598-opacity, k598-scale, k598-translate;
+}
+@keyframes k599-opacity {
+  0% {
+    opacity: 0;
+  }
+  4.667% {
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity: 0;
+  }
+  11.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k599-scale {
+  0% {
+    animation-timing-function: var(--spring-14);
+    scale: 0.7 1;
+  }
+  15.333% {
+    animation-timing-function: var(--spring-10);
+    scale: 1.045 1;
+  }
+  26.333%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k599-translate {
+  0% {
+    animation-timing-function: var(--spring-15);
+    translate: -9px 0;
+  }
+  14% {
+    animation-timing-function: var(--spring-16);
+    translate: 1.1px 0;
+  }
+  21.333% {
+    animation-timing-function: var(--spring-10);
+    translate: -0.25px 0;
+  }
+  28%, 100% {
+    translate: 0px 0;
+  }
+}
+.l599 {
+  animation-name: k599-opacity, k599-scale, k599-translate;
+}
+@keyframes k600-opacity {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity: 0;
+  }
+  11.333%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k600-scale {
+  0% {
+    animation-timing-function: var(--spring-17);
+    scale: 0.5;
+  }
+  13.667% {
+    animation-timing-function: var(--spring-18);
+    scale: 1.12;
+  }
+  19.667% {
+    animation-timing-function: var(--spring-19);
+    scale: 0.97;
+  }
+  24.667% {
+    animation-timing-function: var(--spring-10);
+    scale: 1.02;
+  }
+  29.333%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k600-translate {
+  0% {
+    animation-timing-function: var(--spring-15);
+    translate: 0 -5px;
+  }
+  13.667% {
+    animation-timing-function: var(--spring-16);
+    translate: 0 0.5px;
+  }
+  21% {
+    animation-timing-function: var(--spring-10);
+    translate: 0 -0.2px;
+  }
+  29.333%, 100% {
+    translate: 0 0px;
+  }
+}
+.l600 {
+  animation-name: k600-opacity, k600-scale, k600-translate;
+}
+@keyframes k538-opacity {
+  0% {
+    opacity: 0;
+  }
+  5.833% {
+    opacity: 0;
+  }
+  6.333%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k538-scale {
+  0% {
+    scale: 0;
+  }
+  5.833% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    scale: 0;
+  }
+  8.333% {
+    animation-timing-function: ease-out;
+    scale: 1.15;
+  }
+  10%, 100% {
+    scale: 1;
+  }
+}
+.l538 {
+  animation-name: k538-opacity, k538-scale;
+}
+@keyframes k539-opacity {
+  0% {
+    opacity: 0.3;
+  }
+  2.083% {
+    animation-timing-function: ease-out;
+    opacity: 0.7;
+  }
+  4.167%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k539-rotate {
+  0% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    rotate: -15deg;
+  }
+  4.167%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k539-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    scale: 0.6;
+  }
+  4.167%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k539-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+    translate: 30px 30px;
+  }
+  4.167%, 100% {
+    translate: 0px 0px;
+  }
+}
+.l539 {
+  animation-name: k539-opacity, k539-rotate, k539-scale, k539-translate;
+}
+@keyframes k540-opacity {
+  0% {
+    opacity: 0.3;
+  }
+  2.5% {
+    animation-timing-function: ease-out;
+    opacity: 0.7;
+  }
+  5%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k540-rotate {
+  0% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    rotate: 15deg;
+  }
+  5%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k540-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    scale: 0.6;
+  }
+  5%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k540-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+    translate: -30px 30px;
+  }
+  5%, 100% {
+    translate: 0px 0px;
+  }
+}
+.l540 {
+  animation-name: k540-opacity, k540-rotate, k540-scale, k540-translate;
+}
+@keyframes k541-opacity {
+  0% {
+    opacity: 0.3;
+  }
+  1.667% {
+    animation-timing-function: ease-out;
+    opacity: 0.7;
+  }
+  3.333%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k541-rotate {
+  0% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    rotate: -15deg;
+  }
+  3.333%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k541-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    scale: 0.6;
+  }
+  3.333%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k541-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+    translate: 30px -30px;
+  }
+  3.333%, 100% {
+    translate: 0px 0px;
+  }
+}
+.l541 {
+  animation-name: k541-opacity, k541-rotate, k541-scale, k541-translate;
+}
+@keyframes k542-opacity {
+  0% {
+    opacity: 0.3;
+  }
+  2.917% {
+    animation-timing-function: ease-out;
+    opacity: 0.7;
+  }
+  5.833%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k542-rotate {
+  0% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    rotate: 15deg;
+  }
+  5.833%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k542-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    scale: 0.6;
+  }
+  5.833%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k542-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+    translate: -30px -30px;
+  }
+  5.833%, 100% {
+    translate: 0px 0px;
+  }
+}
+.l542 {
+  animation-name: k542-opacity, k542-rotate, k542-scale, k542-translate;
+}
+@keyframes k574-opacity {
+  0% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+  }
+  2.5%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k574-rotate {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 1.2, 0.36, 1);
+    rotate: 15deg;
+  }
+  5% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    rotate: -8deg;
+  }
+  8.333% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    rotate: 4deg;
+  }
+  11.667% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    rotate: -1.5deg;
+  }
+  15%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k574-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 1.2, 0.36, 1);
+    scale: 0;
+  }
+  5% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    scale: 1.35;
+  }
+  8.333% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    scale: 0.88;
+  }
+  10.833% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    scale: 1.08;
+  }
+  13% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    scale: 0.97;
+  }
+  15%, 100% {
+    scale: 1;
+  }
+}
+@keyframes k574-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.22, 1.2, 0.36, 1);
+    translate: 0 40px;
+  }
+  4.167% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    translate: 0 -8px;
+  }
+  7.5% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    translate: 0 4px;
+  }
+  10% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+    translate: 0 -1.5px;
+  }
+  12.5%, 100% {
+    translate: 0 0px;
+  }
+}
+.l574 {
+  animation-name: k574-opacity, k574-rotate, k574-scale, k574-translate;
+}
+@keyframes k575-opacity {
+  0% {
+    animation-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
+    opacity: 0;
+  }
+  6.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k575-scale {
+  0% {
+    animation-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
+    scale: 0.85 1.1;
+  }
+  8.333% {
+    animation-timing-function: cubic-bezier(0.42, 0, 0.15, 1);
+    scale: 1.06 0.94;
+  }
+  13.333% {
+    animation-timing-function: cubic-bezier(0.42, 0, 0.15, 1);
+    scale: 0.97 1.03;
+  }
+  20%, 100% {
+    scale: 1 1;
+  }
+}
+@keyframes k575-translate {
+  0% {
+    animation-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
+    translate: 0 -20px;
+  }
+  13.333% {
+    animation-timing-function: cubic-bezier(0.42, 0, 0.15, 1);
+    translate: 0 1.5px;
+  }
+  20%, 100% {
+    translate: 0 0px;
+  }
+}
+.l575 {
+  animation-name: k575-opacity, k575-scale, k575-translate;
+}
+@keyframes k576-opacity {
+  0% {
+    opacity: 0;
+  }
+  8.333% {
+    animation-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
+    opacity: 0;
+  }
+  13.333%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k576-translate {
+  0% {
+    translate: 0 8px;
+  }
+  8.333% {
+    animation-timing-function: cubic-bezier(0.35, 0, 0.08, 1);
+    translate: 0 8px;
+  }
+  20%, 100% {
+    translate: 0 0px;
+  }
+}
+.l576 {
+  animation-name: k576-opacity, k576-translate;
+}
+@keyframes k577-opacity {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    animation-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
+    opacity: 0;
+  }
+  16.667%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k577-translate {
+  0% {
+    translate: -6px 0;
+  }
+  10% {
+    animation-timing-function: cubic-bezier(0.35, 0, 0.08, 1);
+    translate: -6px 0;
+  }
+  21.667%, 100% {
+    translate: 0px 0;
+  }
+}
+.l577 {
+  animation-name: k577-opacity, k577-translate;
+}
+@keyframes k578-opacity {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    animation-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
+    opacity: 0;
+  }
+  8.333%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k578-stroke-dashoffset {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  5% {
+    animation-timing-function: cubic-bezier(0.35, 0, 0.08, 1);
+    stroke-dashoffset: 1;
+  }
+  18.333%, 100% {
+    stroke-dashoffset: 0;
+  }
+}
+.l578 {
+  animation-name: k578-opacity, k578-stroke-dashoffset;
+}
+@keyframes k579-opacity {
+  0% {
+    animation-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
+    opacity: 0;
+  }
+  8.333%, 100% {
+    opacity: 1;
+  }
+}
+@keyframes k579-rotate {
+  0% {
+    rotate: 120deg;
+  }
+  6.667% {
+    animation-timing-function: cubic-bezier(0.35, 0, 0.08, 1);
+    rotate: 120deg;
+  }
+  20% {
+    animation-timing-function: cubic-bezier(0.42, 0, 0.15, 1);
+    rotate: -5deg;
+  }
+  26.667%, 100% {
+    rotate: 0deg;
+  }
+}
+@keyframes k579-scale {
+  0% {
+    scale: 0;
+  }
+  6.667% {
+    animation-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
+    scale: 0;
+  }
+  16.667%, 100% {
+    scale: 1;
+  }
+}
+.l579 {
+  animation-name: k579-opacity, k579-rotate, k579-scale;
+}
