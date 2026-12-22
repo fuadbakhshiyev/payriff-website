@@ -1,0 +1,56 @@
+/* Rows unfold downwards one after another as in Figma, rest, then fade for the next round. */
+@media (prefers-reduced-motion: no-preference) {
+  .row,
+  .line {
+    animation-duration: 7s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: backwards;
+  }
+  .row {
+    animation-name: unfold;
+  }
+  .line {
+    transform-origin: left;
+    animation-name: draw;
+  }
+}
+
+@keyframes unfold {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.04, 0.72);
+    animation-timing-function: cubic-bezier(0.18, 0.78, 0.22, 1);
+  }
+  11% {
+    opacity: 1;
+    transform: translateY(4px) scale(0.994, 1.035);
+    animation-timing-function: ease-in-out;
+  }
+  17%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes draw {
+  0% {
+    opacity: 0.25;
+    transform: scaleX(0.04);
+    animation-timing-function: cubic-bezier(0.18, 0.78, 0.22, 1);
+  }
+  13%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
