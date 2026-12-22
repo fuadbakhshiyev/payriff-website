@@ -1,0 +1,55 @@
+/* Figma timelines "Chat / emanat" (4s) and "terminal" (2.5s), played slower and with a soft fade between rounds. */
+.bubble {
+  opacity: 0;
+  transition:
+    opacity 0.5s ease-in-out,
+    transform 0s linear 0.5s;
+}
+.payriff {
+  transform: translateY(53px) scale(0.8);
+}
+.recipient {
+  transform: translate(32px, 24px) scale(0.8);
+}
+.bubble[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.9s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.part {
+  opacity: 0;
+  transition:
+    opacity 0.6s ease-in-out,
+    transform 0s linear 0.6s;
+}
+.body {
+  transform: translateY(-66px);
+}
+.key {
+  transform: translateY(-49px) scale(0.7, 0.3);
+}
+.check {
+  transform: rotate(30deg) scale(0.3);
+}
+[data-on="true"] > .part {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s ease calc(var(--at) * 1s),
+    transform 0.95s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--at) * 1s);
+}
+[data-on="true"] > .check {
+  transition:
+    opacity 0.35s ease-out calc(var(--at) * 1s),
+    transform 0.9s cubic-bezier(0.34, 1.5, 0.5, 1) calc(var(--at) * 1s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .part {
+    transition: none !important;
+  }
+}
