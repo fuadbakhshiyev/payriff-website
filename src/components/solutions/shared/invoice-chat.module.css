@@ -1,0 +1,67 @@
+/* Bubbles pop in one after the other (Figma: 4s loop), rest, then fade before the next round. */
+@media (prefers-reduced-motion: no-preference) {
+  .payriff,
+  .recipient {
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.22, 0.9, 0.25, 1);
+  }
+  .payriff {
+    transform-origin: 0 100%;
+    animation-name: payriff;
+  }
+  .recipient {
+    transform-origin: 100% 100%;
+    animation-name: recipient;
+  }
+  .logo {
+    animation-name: float;
+    animation-duration: 14s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes payriff {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+  }
+  13%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+  99%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes recipient {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.86);
+  }
+  35%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+  99%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translate(12px, -10px) rotate(-1.2deg);
+  }
+}
