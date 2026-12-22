@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13.8352" height="13.8351" viewBox="0 0 13.8352 13.8351" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Clip path group">
+<mask id="mask0_0_978" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="14" height="14">
+<g id="clip-path-corners-square-color-0-0-3">
+<path id="Vector" d="M0.000244141 8.79765e-05V13.8352H13.8353V8.79765e-05H0.000244141ZM1.97668 1.97653H11.8589V11.8587H1.97668V1.97653Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_978)">
+<path id="Vector_2" d="M13.8352 4.39882e-05H0.00012207V13.8351H13.8352V4.39882e-05Z" fill="black"/>
+</g>
+</g>
+</svg>
