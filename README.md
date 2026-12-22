@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Payriff saytı
 
-## Getting Started
+Payriff-in marketinq saytı: 19 səhifə, Figma dizaynı əsasında.
 
-First, run the development server:
+**Texnologiyalar:** Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript. Animasiya kitabxanası yoxdur, hamısı CSS, SVG, Canvas və kiçik React komponentləridir.
+
+## İşə salmaq
+
+Lazımdır: Node.js `>=20.9.0` və pnpm. Mühit dəyişəni (`.env`) tələb olunmur.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sayt http://localhost:3000 ünvanında açılır.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Əmr | Nə edir |
+|---|---|
+| `pnpm dev` | Development server |
+| `pnpm build` | Production build |
+| `pnpm start` | Hazır build-i işə salır |
+| `pnpm lint` | ESLint |
+| `pnpm exec tsc --noEmit` | Tip yoxlaması |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Səhifələr
 
-## Learn More
+| Bölmə | Ünvanlar |
+|---|---|
+| Əsas | `/`, `/about`, `/pricing`, `/resources`, `/contact`, `/privacy` |
+| Məhsullar | `/oneclick`, `/citycard`, `/mobile-app` |
+| Solutions | `/solutions/` + `dashboard`, `invoices`, `create-an-invoice`, `bulk-invoice`, `payout`, `transactions`, `qr-payments`, `wallet`, `delivery-paylink`, `terminal-payments` |
 
-To learn more about Next.js, take a look at the following resources:
+## Qovluqlar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/                  səhifələr, layout, globals.css (rənglər, ortaq animasiyalar)
+  components/
+    site/               header, footer, FAQ, tətbiq banneri
+    ui/                 ortaq hissələr: scroll animasiyası, dalğalar, başlıqlar
+    home/, about/ ...   hər səhifənin öz bölmələri
+    products/           Oneclick, CityCard, Mobile app
+    solutions/shared/   bütün Solutions səhifələrinin ortaq şablonu
+  lib/site.ts           menyu, footer, xarici linklər və ümumi FAQ
+public/                 şəkillər və SVG-lər, səhifələr üzrə
+docs/animasiyalar.md    bütün animasiyalar: yeri, texnikası, müddəti
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Bilmək lazımdır
 
-## Deploy on Vercel
+- **Linklər və menyu** bir yerdən dəyişir: `src/lib/site.ts`.
+- **Səhifənin ən üst elementinə `display: contents` verməyin.** Next.js onun yerini ölçə bilmir və səhifə keçiddən sonra yuxarıdan açılmır.
+- **`<html>`-dəki `data-scroll-behavior="smooth"` qalmalıdır**, səbəb eynidir.
+- **Next.js versiyası yenidir.** Kod yazmazdan əvvəl `node_modules/next/dist/docs/` içindəki sənədə baxın.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Hələ hazır deyil
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Contact formasının backend-i: hazırda ziyarətçinin poçt proqramında `info@payriff.com` ünvanına məktub açır
+- [ ] App Store linki: hazırkı 404 verir
+- [ ] Contact səhifəsi: ofisin dəqiq ünvanı, satış və dəstək çatının linki
+- [ ] Solutions səhifələrindəki "Learn more" düyməsinin ünvanı (hazırda API sənədləri)
+- [ ] AZ və RU versiyaları: hazırda yalnız ingiliscədir
+- [ ] Safari, Firefox və real telefonlarda yoxlama
