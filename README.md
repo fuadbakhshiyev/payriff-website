@@ -44,7 +44,7 @@ src/
     solutions/shared/   template shared by all Solutions pages
   lib/site.ts           menu, footer, external links and the general FAQ
 public/                 images and SVGs, grouped by page
-docs/animasiyalar.md    every animation: where, how and how long (in Azerbaijani)
+docs/animations.md      every animation: where, how and how long
 ```
 
 ## Good to know
