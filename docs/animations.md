@@ -227,7 +227,6 @@ Times are in seconds. `useCycle` runs only while the element is on screen. Where
 | Hero 3D image | Rises 32px | 1.2, `cubic-bezier(.16,1,.3,1)`, once |
 | Resources, 13 icons | Layers move with the Figma keyframes | Inline SVG + CSS, loop of 6 |
 | Resources card row | Mouse dragging | Pointer Events, `resources/use-drag-scroll.ts` |
-| Pricing tabs | Background colour, smooth scroll | 0.3 |
 
 ### 4.3 Contact and Privacy
 
