@@ -14,13 +14,6 @@ const plans = [
     items: ["Joining Fee - 0 AZN", "Kapital Bank card transactions - 3.5%", "On transactions with other local bank cards - 3.8%"],
   },
   {
-    key: "installment",
-    tab: "Installment cards",
-    title: "Installment cards.",
-    text: "Flexible installment options with rates based on the selected payment period.",
-    items: ["2 installments - 4%", "3 installments - 5%", "6 installments - 9%", "9 installments - 12%", "12 installments - 15%", "18 installments - 20%"],
-  },
-  {
     key: "customized",
     tab: "Customized",
     title: "Customized.",
