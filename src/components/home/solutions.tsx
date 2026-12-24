@@ -183,7 +183,7 @@ export function Solutions() {
           event.preventDefault();
           event.stopPropagation();
         }}
-        className="no-scrollbar relative flex cursor-grab snap-x snap-proximity scroll-px-[max(20px,calc(50%-640px))] gap-4 overflow-x-auto px-[max(20px,calc(50%-640px))] select-none data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:[&_a]:cursor-grabbing lg:gap-6"
+        className="no-scrollbar relative flex cursor-grab snap-x snap-proximity scroll-px-[max(20px,calc(50%-640px))] gap-4 overflow-x-auto overflow-y-hidden px-[max(20px,calc(50%-640px))] select-none data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:[&_a]:cursor-grabbing lg:gap-6"
       >
         {cards.map((card) => (
           <li key={card.key} className="shrink-0 snap-start">
