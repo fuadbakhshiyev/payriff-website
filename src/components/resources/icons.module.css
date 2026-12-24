@@ -1,5 +1,6 @@
 /* Layer motion of the resource icons, from the Figma timelines.
-   Figma loops them every 2–3s; here the entrance keeps its speed and then rests, 6s in all. */
+   Figma loops them; here an icon stands complete and plays once when its card is hovered (icon-card.tsx).
+   Percentages are of 6s; every entrance is over by 1.8s. */
 .stage {
   --spring-1: linear(0, 0.0765, 0.2686, 0.5192, 0.7771, 1.0028, 1.1714, 1.2727, 1.3088, 1.2907, 1.2348, 1.1586, 1.0784, 1.0069, 0.9523, 0.9184, 0.9049, 0.9087, 0.9248, 0.9479, 0.9728, 0.9954, 1.013, 1.0243, 1.0292, 1.0286, 1.024, 1.017, 1.0093, 1.0022, 0.9965, 0.9928, 0.9911, 0.9911, 0.9924, 0.9944, 0.9968, 0.9991, 1.0009, 1.0021, 1.0027, 1.0028, 1.0024, 1.0018, 1.0011, 1.0004, 0.9998, 0.9994, 0.9992, 0.9991, 0.9992);
   --spring-2: linear(0, 0.2201, 0.7134, 1.2053, 1.4894, 1.4977, 1.295, 1.0184, 0.8024, 0.7228, 0.7793, 0.9145, 1.0523, 1.134, 1.1393, 1.0847, 1.0081, 0.947, 0.9232, 0.9376, 0.9746, 1.0132, 1.0367, 1.0389, 1.0243, 1.0031, 0.9858, 0.9787, 0.9824, 0.9925, 1.0033, 1.01, 1.0109, 1.007, 1.0011, 0.9962, 0.9941, 0.995, 0.9978, 1.0008, 1.0027, 1.003, 1.002, 1.0004, 0.999, 0.9984, 0.9986, 0.9994, 1.0002, 1.0007, 1.0008);
@@ -20,36 +21,39 @@
   --spring-17: linear(0, 0.0212, 0.0764, 0.1545, 0.2463, 0.3445, 0.4435, 0.5391, 0.6282, 0.7091, 0.7805, 0.8421, 0.8939, 0.9365, 0.9704, 0.9967, 1.0162, 1.03, 1.0389, 1.044, 1.0459, 1.0455, 1.0433, 1.04, 1.0359, 1.0314, 1.0269, 1.0224, 1.0182, 1.0144, 1.011, 1.008, 1.0055, 1.0034, 1.0018, 1.0005, 0.9995, 0.9988, 0.9983, 0.998, 0.9979, 0.9979, 0.998, 0.9981, 0.9983, 0.9985, 0.9987, 0.9989, 0.9991, 0.9993, 0.9995);
   --spring-18: linear(0, 0.016, 0.0576, 0.1167, 0.1867, 0.2627, 0.3407, 0.4177, 0.4918, 0.5614, 0.6257, 0.684, 0.7363, 0.7826, 0.8231, 0.858, 0.8879, 0.9132, 0.9343, 0.9517, 0.966, 0.9774, 0.9865, 0.9935, 0.9988, 1.0028, 1.0056, 1.0075, 1.0086, 1.0092, 1.0093, 1.0091, 1.0087, 1.0082, 1.0075, 1.0068, 1.0061, 1.0054, 1.0047, 1.004, 1.0034, 1.0029, 1.0024, 1.002, 1.0016, 1.0013, 1.001, 1.0008, 1.0006, 1.0004, 1.0003);
   --spring-19: linear(0, 0.0145, 0.0521, 0.1056, 0.169, 0.238, 0.309, 0.3797, 0.4481, 0.5129, 0.5735, 0.6292, 0.6798, 0.7255, 0.7662, 0.8022, 0.8338, 0.8613, 0.8851, 0.9056, 0.923, 0.9378, 0.9503, 0.9607, 0.9694, 0.9765, 0.9823, 0.987, 0.9908, 0.9938, 0.9962, 0.998, 0.9994, 1.0004, 1.0011, 1.0016, 1.0019, 1.0021, 1.0022, 1.0022, 1.0021, 1.002, 1.0019, 1.0017, 1.0016, 1.0014, 1.0013, 1.0011, 1.001, 1.0008, 1.0007);
-  overflow: hidden;
-  animation-name: stage;
+  overflow: visible;
 }
-.stage,
-.stage [class] {
-  animation-duration: 6s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
+/* These layers slide in from outside the icon */
+.clipped {
+  overflow: hidden;
 }
 .stage [class] {
   transform-box: fill-box;
   transform-origin: center;
 }
-/* Until the card is on screen the icon stands complete. */
-[data-inview="false"] .stage,
-[data-inview="false"] .stage [class] {
+/* At rest there is no animation at all, so each hover starts it from the beginning */
+:not([data-playing]) > * > .stage [class] {
   animation-name: none;
 }
+[data-playing] .stage {
+  animation-name: stage;
+  animation-duration: 0.36s;
+  animation-timing-function: ease-in-out;
+}
+/* The layers start over at the moment the icon has faded out */
+[data-playing] .stage [class] {
+  animation-duration: 6s;
+  animation-delay: 0.16s;
+  animation-timing-function: linear;
+}
 @media (prefers-reduced-motion: reduce) {
-  .stage,
-  .stage [class] {
+  [data-playing] .stage,
+  [data-playing] .stage [class] {
     animation-name: none;
   }
 }
 @keyframes stage {
-  0%, 93% {
-    animation-timing-function: ease-in-out;
-    opacity: 1;
-  }
-  100% {
+  45% {
     opacity: 0;
   }
 }
@@ -987,8 +991,16 @@
     translate: 0 0px;
   }
 }
+@keyframes k608-opacity {
+  0%, 6% {
+    opacity: 0;
+  }
+  9%, 100% {
+    opacity: 1;
+  }
+}
 .l608 {
-  animation-name: k608-translate;
+  animation-name: k608-translate, k608-opacity;
 }
 @keyframes k609-translate {
   0% {
@@ -1002,8 +1014,16 @@
     translate: 0 0px;
   }
 }
+@keyframes k609-opacity {
+  0%, 3% {
+    opacity: 0;
+  }
+  6%, 100% {
+    opacity: 1;
+  }
+}
 .l609 {
-  animation-name: k609-translate;
+  animation-name: k609-translate, k609-opacity;
 }
 @keyframes k610-translate {
   0% {
@@ -1014,8 +1034,16 @@
     translate: 0 0px;
   }
 }
+@keyframes k610-opacity {
+  0%, 0% {
+    opacity: 0;
+  }
+  3%, 100% {
+    opacity: 1;
+  }
+}
 .l610 {
-  animation-name: k610-translate;
+  animation-name: k610-translate, k610-opacity;
 }
 @keyframes k567-translate {
   0% {

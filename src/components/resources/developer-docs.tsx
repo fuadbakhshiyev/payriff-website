@@ -1,9 +1,9 @@
 import Image from "next/image";
 import type { ComponentType } from "react";
 import { Layer } from "@/components/ui/asset";
-import { InView } from "@/components/ui/in-view";
 import { SectionTitle } from "@/components/ui/section-heading";
-import { external } from "@/lib/site";
+import { auth, external } from "@/lib/site";
+import { IconCard } from "./icon-card";
 import { AuthorizationIcon, CardSaveIcon, InvoicesIcon, PayoutIcon, PluginsIcon, RefundIcon, ResultCodeIcon } from "./icons";
 
 const dir = "/resources";
@@ -63,7 +63,7 @@ function Assistant() {
         </div>
         <a
           data-reveal=""
-          href={external.signup}
+          href={auth.signup}
           className="group flex h-9 items-center gap-2 rounded-full border border-[#1f5563] bg-linear-to-r from-[#016fd01a] to-[#4dbdc61a] bg-black/20 pr-1 pl-3 text-xs/4 font-medium whitespace-nowrap text-white lg:h-[52px] lg:gap-2.5 lg:pl-5 lg:text-base/[19.2px]"
         >
           Get Started
@@ -97,8 +97,9 @@ function ApiGrid() {
       <ul className="relative grid gap-2 min-[700px]:grid-cols-2 min-[700px]:gap-6 lg:grid-cols-3">
         {apis.map(({ title, path, Icon, text }) => (
           <li key={title} data-reveal="" className="last:lg:col-start-3">
-            <InView className="smooth-16 group relative flex h-[200px] flex-col gap-3 bg-night-surface p-3 min-[700px]:smooth-24 min-[700px]:h-[300px] min-[700px]:gap-[30px] min-[700px]:p-6">
-              <div className="size-8 shrink-0 min-[700px]:size-12">
+            <IconCard className="smooth-16 group relative flex overflow-hidden h-[200px] flex-col gap-3 bg-night-surface p-3 min-[700px]:smooth-24 min-[700px]:h-[300px] min-[700px]:gap-[30px] min-[700px]:p-6">
+              {/* The artwork sits 1/12 inside its box: pull it out so it lines up with the text */}
+              <div className="-mt-[2.67px] -ml-[2.67px] size-8 shrink-0 min-[700px]:-mt-1 min-[700px]:-ml-1 min-[700px]:size-12">
                 <Icon />
               </div>
               <p className="text-xs/4 text-night-muted min-[700px]:max-w-[254px] min-[700px]:text-base/6">{text}</p>
@@ -115,7 +116,7 @@ function ApiGrid() {
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 max-[699px]:size-3"
                 />
               </a>
-            </InView>
+            </IconCard>
           </li>
         ))}
       </ul>

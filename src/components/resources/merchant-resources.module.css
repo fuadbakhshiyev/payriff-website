@@ -1,0 +1,41 @@
+/* The cards turn over like the partner cells on About, but only for the card under the pointer */
+.card {
+  perspective: 1100px;
+}
+.flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+}
+.card:has(:focus-visible) .flip {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .card:hover .flip {
+    transform: rotateY(180deg);
+  }
+  /* Only the icon on the coloured side plays, from the moment that side turns into view */
+  .front svg,
+  .front svg [class],
+  .back svg {
+    animation-name: none !important;
+  }
+  .back svg [class] {
+    animation-delay: 0.32s !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip {
+    transition: none;
+  }
+}
