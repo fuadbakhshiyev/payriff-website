@@ -213,10 +213,10 @@ Times are in seconds. `useCycle` runs only while the element is on screen. Where
 | Where | What happens | Technique and timing |
 |---|---|---|
 | Statistics | Digits roll into place | CSS `translate`, 1.3–2.2, delay 0.1, `cubic-bezier(.16,1,.3,1)`, once |
-| Our achievements | The wheel turns to the next milestone and the text changes | React state + `rotate` transition 1.1, every 4.2; pauses on hover |
+| Our achievements | Six cards in a centred fan that never change place; the clicked card (or the arrows) grows around its own centre, gains colour and its text, and the previous one shrinks back. No autoplay | `milestone-fan`: React state + `width`, `height`, `opacity` transitions 0.7s, `cubic-bezier(.65,0,.15,1)`; below 1024px the fan scrolls sideways |
 | Partners | Cards flip in turn | `rotateY`, loop of 15.2, flip 0.8, each card 1 later |
-| Services | A row opens; images and title move into place | `<details name>`, 0.3–0.45 |
-| Payment diagram | Light travels to all methods at once | SVG `stroke-dashoffset`, 5; cursor 12 |
+| Services | One row open at a time; the screens slide into a stack on close and fan out of it on open, title and text move into place | React state + `grid-template-rows` 0fr→1fr, 0.55 |
+| Payment diagram | One payment told in steps: line to the customer, line and cursor to one method, the method lifts and the others dim, line to the last step, fade. Each round picks another method | `payment-flow`: `useCycle`, 5 phases of 1.4 s; CSS transitions on `stroke-dashoffset`, `translate`, `opacity` |
 | Map | Active countries and names appear, then sway slightly | `InView` + `.enter`; sway 6 |
 
 ### 4.2 Pricing and Resources
@@ -225,7 +225,8 @@ Times are in seconds. `useCycle` runs only while the element is on screen. Where
 |---|---|---|
 | Hero light rays | Opacity between 1 and 0.6 | 9, `ease-in-out`, infinite |
 | Hero 3D image | Rises 32px | 1.2, `cubic-bezier(.16,1,.3,1)`, once |
-| Resources, 13 icons | Layers move with the Figma keyframes | Inline SVG + CSS, loop of 6 |
+| Resources, 13 icons | Stand still; on card hover (or keyboard focus) the layers replay the Figma keyframes once, up to 1.8 s. On touch screens once, on arrival | Inline SVG + CSS, `resources/icon-card.tsx` sets `data-playing` |
+| Resources card row, hover | The card turns over to its coloured side, where the icon plays | `rotateY` transition 0.7s, `merchant-resources.module.css` |
 | Resources card row | Mouse dragging | Pointer Events, `resources/use-drag-scroll.ts` |
 
 ### 4.3 Contact and Privacy
@@ -236,6 +237,16 @@ Times are in seconds. `useCycle` runs only while the element is on screen. Where
 | Contact cards, hover | Lift by 3px; the icon becomes filled | 0.3 |
 | Form errors | Come in from 4px above | 0.3, `ease-out` |
 | Privacy table of contents | Colour of the active item, smooth scroll | 0.3 |
+
+### Log in and Sign up (`auth/auth.module.css`)
+
+| Where | What happens | Technique and timing |
+|---|---|---|
+| Dark panel | A new payment arrives on top of the stack; the others move down and fade | `useCycle`, 5 steps of 2.6 s; CSS transitions on `transform` 0.9, `opacity` 0.7 |
+| Form, and each sign-up step | Rises 12px and fades in | `rise`, 0.6 |
+| Error messages | Rise and fade in | `rise`, 0.3 |
+| Sign-up progress bar | Fills from the left | 0.5, `ease-out` |
+| Password rules | A check mark is drawn when a rule is met | `stroke-dashoffset`, 0.3 |
 
 ### 4.4 Oneclick, CityCard, Mobile app (`products/products.module.css`)
 
