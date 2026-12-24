@@ -10,7 +10,7 @@ import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { LiveWaves } from "@/components/ui/live-waves";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { external } from "@/lib/site";
+import { auth, external } from "@/lib/site";
 
 const ACCENT = "#2983f2";
 const text = "Save card details securely during the first purchase to checkout instantly next time with a single click";
@@ -116,7 +116,7 @@ export default function OneclickPage() {
               demo: <ChooseCardDemo />,
             },
           ]}
-          cta={{ label: "Get started", href: external.signup }}
+          cta={{ label: "Get started", href: auth.signup }}
         />
         <AppBanner />
       </main>

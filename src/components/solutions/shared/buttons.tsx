@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { external } from "@/lib/site";
+import { auth, external } from "@/lib/site";
 
 function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -20,7 +20,7 @@ export function HeroButtons() {
         Contact
       </Link>
       <a
-        href={external.signup}
+        href={auth.signup}
         className="group flex h-10 items-center gap-2 rounded-full bg-brand px-4 font-medium text-white transition-colors duration-200 hover:bg-[#43b0b9] lg:h-11 lg:gap-1.5"
       >
         Get started

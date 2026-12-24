@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { external, mobileApp, pages, products, solutions } from "@/lib/site";
+import { auth, mobileApp, pages, products, solutions } from "@/lib/site";
 import { Logo } from "./logo";
 
 /** Clear at the top of the page, then tinted to suit whatever passes underneath. */
@@ -240,7 +240,7 @@ export function Header() {
             />
           </button>
           <a
-            href={external.login}
+            href={auth.login}
             className="flex h-8 items-center rounded-full bg-brand px-3 text-xs/4 text-white transition-colors hover:bg-[#43adb6] lg:h-[42px] lg:px-[18.66px] lg:text-sm/5"
           >
             Login
@@ -317,7 +317,7 @@ export function Header() {
             </button>
             <Logo tone="color" />
           </div>
-          <a href={external.login} className="flex h-8 items-center rounded-full bg-brand px-3 text-xs/4 text-white">
+          <a href={auth.login} className="flex h-8 items-center rounded-full bg-brand px-3 text-xs/4 text-white">
             Login
           </a>
         </div>

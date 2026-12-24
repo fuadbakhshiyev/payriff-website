@@ -11,7 +11,7 @@ import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { LiveWaves } from "@/components/ui/live-waves";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { external } from "@/lib/site";
+import { auth, external } from "@/lib/site";
 
 const text = "Manage payments, monitor transactions, and issue invoices directly from your smartphone.";
 
@@ -30,7 +30,7 @@ export default function MobileAppPage() {
           actions={
             <>
               <GlassLink href={external.docs}>Documentation</GlassLink>
-              <WhiteLink href={external.signup}>Get started</WhiteLink>
+              <WhiteLink href={auth.signup}>Get started</WhiteLink>
             </>
           }
           background={

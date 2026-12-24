@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Layer } from "@/components/ui/asset";
-import { external } from "@/lib/site";
+import { auth } from "@/lib/site";
 
 const plans = [
   {
@@ -50,7 +50,7 @@ export function Plans() {
                 ))}
               </ul>
               <a
-                href={external.signup}
+                href={auth.signup}
                 className="flex h-8 w-[90px] items-center justify-center self-end rounded-full bg-brand text-xs/4 text-surface transition-colors hover:bg-[#43adb6] lg:absolute lg:right-6 lg:bottom-6 lg:h-12 lg:w-[120px] lg:text-sm/5 lg:font-medium"
               >
                 Get started

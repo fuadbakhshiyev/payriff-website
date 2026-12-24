@@ -1,8 +1,14 @@
 export type SiteLink = { label: string; href: string; description?: string };
 
+/** The new screens check their fields but aren't connected to accounts; `current…` are the working ones. */
+export const auth = {
+  login: "/login",
+  signup: "/signup",
+  currentLogin: "https://dashboard.payriff.com/auth",
+  currentSignup: "https://dashboard.payriff.com/auth?formType=signup",
+};
+
 export const external = {
-  login: "https://dashboard.payriff.com/auth",
-  signup: "https://dashboard.payriff.com/auth?formType=signup",
   docs: "https://docs.payriff.com",
   apiDocs: "https://docs.payriff.com/authorization",
   appStore: "https://apps.apple.com/gb/app/payriff/id1643650171",

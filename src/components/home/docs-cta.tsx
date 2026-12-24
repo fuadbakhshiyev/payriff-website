@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Layer } from "@/components/ui/asset";
-import { external } from "@/lib/site";
+import { auth } from "@/lib/site";
 
 const dir = "/home/docs";
 
@@ -67,7 +67,7 @@ export function DocsCta() {
       </div>
 
       <a
-        href={external.signup}
+        href={auth.signup}
         className="group absolute top-[378px] left-1/2 flex h-10 -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#1f5563] bg-linear-to-r from-[#016fd01a] to-[#4dbdc61a] bg-black/20 pr-1 pl-4 text-sm/5 font-medium whitespace-nowrap text-white lg:top-[336px] lg:h-[52px] lg:pl-5 lg:text-base/[19.2px] lg:tracking-[-0.32px]"
       >
         Get Started

@@ -1,5 +1,5 @@
 import { LiveWaves } from "@/components/ui/live-waves";
-import { external } from "@/lib/site";
+import { auth, external } from "@/lib/site";
 
 export function PrivacyHero() {
   return (
@@ -18,7 +18,7 @@ export function PrivacyHero() {
           <a href={external.docs} className="glass flex h-10 items-center rounded-full px-4 transition-colors hover:bg-white/15 lg:h-12 lg:px-6">
             Documentation
           </a>
-          <a href={external.signup} className="flex h-10 w-[120px] items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-line lg:h-12">
+          <a href={auth.signup} className="flex h-10 w-[120px] items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-line lg:h-12">
             Get started
           </a>
         </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { external } from "@/lib/site";
+import { auth, external } from "@/lib/site";
 import styles from "./about.module.css";
 
 export function AboutHero() {
@@ -38,7 +38,7 @@ export function AboutHero() {
             <a href={external.docs} className="glass flex h-10 items-center rounded-full px-4 transition-colors hover:bg-white/15 lg:h-12 lg:px-6">
               Documentation
             </a>
-            <a href={external.signup} className="flex h-10 w-[120px] items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-line lg:h-12">
+            <a href={auth.signup} className="flex h-10 w-[120px] items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-line lg:h-12">
               Get started
             </a>
           </div>

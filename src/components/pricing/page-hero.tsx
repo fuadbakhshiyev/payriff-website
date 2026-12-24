@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Layer } from "@/components/ui/asset";
-import { external } from "@/lib/site";
+import { auth, external } from "@/lib/site";
 import s from "./page-hero.module.css";
 
 /** Dark opening block shared by Pricing and Resources: text on the left, 3D artwork on the right. */
@@ -26,7 +26,7 @@ export function PageHero({ title, text, art }: { title: string; text: ReactNode;
             <a href={external.docs} className="glass flex h-10 items-center rounded-full px-4 transition-colors hover:bg-white/15 lg:h-12 lg:px-6">
               Documentation
             </a>
-            <a href={external.signup} className="flex h-10 w-[120px] items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-line lg:h-12">
+            <a href={auth.signup} className="flex h-10 w-[120px] items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-line lg:h-12">
               Get started
             </a>
           </div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { LiveWaves } from "@/components/ui/live-waves";
-import { external } from "@/lib/site";
+import { auth, external } from "@/lib/site";
 
 const dir = "/contact";
 
@@ -32,7 +32,7 @@ export function ContactHero() {
             <a href={external.docs} className="glass flex h-8 items-center rounded-full px-3 transition-colors hover:bg-white/15 lg:h-12 lg:px-6">
               Documentation
             </a>
-            <a href={external.signup} className="flex h-8 w-[88px] items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-line lg:h-12 lg:w-[120px]">
+            <a href={auth.signup} className="flex h-8 w-[88px] items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-line lg:h-12 lg:w-[120px]">
               Get started
             </a>
           </div>
