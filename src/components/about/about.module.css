@@ -20,110 +20,6 @@
   }
 }
 
-/* Milestones: a ring whose spokes turn about its centre. On phones the same ring lies on its back at half size. */
-.wheel {
-  --turn: -90deg;
-  position: absolute;
-  top: 564px;
-  left: 50%;
-  width: 0;
-  height: 0;
-  scale: 0.5;
-}
-.ring {
-  position: absolute;
-  inset: -557.5px;
-  border: 1px solid rgb(179 184 191 / 0.9);
-  border-radius: 50%;
-}
-.spoke {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  border: 0;
-  color: #fff;
-  transform: rotate(calc(var(--turn) + var(--angle)));
-  transition:
-    transform 1.1s cubic-bezier(0.45, 0.05, 0.2, 1),
-    opacity 0.7s ease;
-}
-.spoke[data-hidden] {
-  opacity: 0;
-  pointer-events: none;
-}
-.dot {
-  position: absolute;
-  top: -8.5px;
-  left: 549px;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #dfe1e4;
-  transition:
-    scale 1.1s cubic-bezier(0.45, 0.05, 0.2, 1),
-    background-color 0.6s ease;
-}
-.number {
-  position: absolute;
-  top: 0;
-  left: 692px;
-  font-size: 124px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  opacity: 0.5;
-  transform: translate(-50%, -50%) rotate(calc(-1 * var(--turn))) scale(0.67);
-  transition:
-    transform 1.1s cubic-bezier(0.45, 0.05, 0.2, 1),
-    opacity 0.6s ease;
-}
-.spoke:hover .number {
-  opacity: 0.8;
-}
-.spoke[aria-current] .dot {
-  scale: 1.5;
-  background: #fff;
-}
-.spoke[aria-current] .number {
-  opacity: 1;
-  transform: translate(-50%, -50%) rotate(calc(-1 * var(--turn))) scale(1);
-}
-.spoke:focus-visible {
-  outline: none;
-}
-.spoke:focus-visible .number {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 8px;
-}
-.milestone {
-  opacity: 0;
-  translate: 0 16px;
-  visibility: hidden;
-  transition:
-    opacity 0.35s ease,
-    translate 0.35s ease,
-    visibility 0s 0.35s;
-}
-.milestone[data-active] {
-  opacity: 1;
-  translate: 0 0;
-  visibility: visible;
-  transition:
-    opacity 0.7s ease 0.35s,
-    translate 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s,
-    visibility 0s 0.35s;
-}
-@media (width >= 1024px) {
-  .wheel {
-    --turn: 0deg;
-    top: 520px;
-    left: calc(50% - 1002px);
-    scale: 1;
-  }
-}
-
 /* Partner cells: turn over once per 15.2s cycle, one after another, or on hover */
 .flip {
   position: absolute;
@@ -156,7 +52,11 @@
   }
 }
 
-/* Services: the title makes room for the screens that open beside it */
+/* Services: everything in a row moves on one clock, so a row closing and
+   another opening add up to one steady movement */
+.service {
+  --move: 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
 .service::after {
   position: absolute;
   right: 0;
@@ -166,31 +66,86 @@
   background: var(--color-line);
   content: "";
 }
+.serviceText {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--move),
+    opacity 0.25s ease;
+}
+.service[data-open="true"] .serviceText {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--move),
+    opacity 0.45s ease 0.12s;
+}
 .fan {
   height: 0;
   opacity: 0;
   transition:
-    height 0.3s ease-out,
-    opacity 0.4s ease;
+    height var(--move),
+    margin var(--move),
+    opacity 0.14s ease 0.16s;
 }
-.service[open] .fan {
+.service[data-open="true"] .fan {
   height: 92.3px;
   margin-bottom: 16px;
   opacity: 1;
+  transition:
+    height var(--move),
+    margin var(--move),
+    opacity 0.4s ease 0.12s;
+}
+/* Closing, the screens slide into one stack, which then shrinks away; opening
+   deals them out of that stack again */
+.fanCard {
+  translate: var(--gather) 0;
+  scale: 0.6;
+  transform-origin: 0 0;
+  transition:
+    translate 0.26s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 0.2s ease-in 0.1s;
+}
+.service[data-open="true"] .fanCard {
+  translate: 0 0;
+  scale: 1;
+  transition:
+    translate 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+    scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (width >= 1024px) {
   .service::after {
-    left: 254px;
+    clip-path: inset(0 0 0 254px);
+    transition: clip-path var(--move);
   }
-  .service[open]::after {
-    left: 0;
+  .service[data-open="true"]::after {
+    clip-path: inset(0);
   }
+  /* The same width open and closed, so the title never rewraps */
   .serviceTitle {
-    transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .service[open] .serviceTitle {
     max-width: calc(100% - 264px);
+    transition: translate var(--move) 0.14s;
+  }
+  .service[data-open="true"] .serviceTitle {
     translate: 224px 0;
+    transition-delay: 0s;
+  }
+  .fan {
+    transition: opacity 0.2s ease 0.26s;
+  }
+  .fanCard {
+    transition:
+      translate 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+      scale 0.3s ease-in 0.18s;
+  }
+  /* The screens wait until the title has moved out of their place */
+  .service[data-open="true"] .fan {
+    transition: opacity 0.25s ease 0.24s;
+  }
+  .service[data-open="true"] .fanCard {
+    transition-delay: 0.34s, 0.24s;
   }
 }
 
@@ -226,54 +181,64 @@
     border-radius: 32px;
   }
 }
-/* One soft light runs from the customer's step into every payment method at once */
-.pulse {
+/* Payment flow: one payment told step by step; payment-flow.tsx moves it on every 1.4s */
+.trace {
   opacity: 0;
-  stroke-dasharray: 22 200;
-  stroke-dashoffset: 22;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  /* Fades out whole, then rewinds unseen */
+  transition:
+    opacity 0.6s ease,
+    stroke-dashoffset 0s 0.6s;
 }
-@keyframes pulse {
-  0% {
-    opacity: 0;
-    stroke-dashoffset: 22;
-  }
-  12% {
-    opacity: 0.8;
-  }
-  50% {
-    opacity: 0.8;
-  }
-  60%,
-  100% {
-    opacity: 0;
-    stroke-dashoffset: -100;
-  }
+.trace[data-on] {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition:
+    opacity 0.2s ease,
+    stroke-dashoffset 1.1s cubic-bezier(0.45, 0, 0.2, 1);
 }
-@keyframes lit {
-  0%,
-  46%,
-  100% {
-    border-color: var(--color-line);
-    box-shadow: 0 0 0 0 rgb(77 189 198 / 0);
-  }
-  60% {
-    border-color: rgb(77 189 198 / 0.7);
-    box-shadow: 0 0 0 5px rgb(77 189 198 / 0.12);
-  }
+.step {
+  background: #d0d5dd;
+  transition: background-color 0.5s ease;
 }
-@keyframes browse {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  22% {
-    translate: -138px -6px;
-  }
-  46% {
-    translate: -212px -92px;
-  }
-  72% {
-    translate: -4px -96px;
+.step[data-on] {
+  background: var(--color-brand);
+}
+/* The last step lights up when its line gets there */
+.step[data-on]:nth-of-type(3) {
+  transition-delay: 0.8s;
+}
+.tile {
+  transition:
+    opacity 0.6s ease,
+    scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.6s ease,
+    box-shadow 0.6s ease;
+}
+.tile[data-state="other"] {
+  opacity: 0.4;
+}
+.tile[data-state="chosen"] {
+  scale: 1.08;
+  border-color: var(--color-brand);
+  box-shadow:
+    0 0 0 5px rgb(77 189 198 / 0.14),
+    0 10px 24px rgb(20 19 24 / 0.08);
+}
+.pointer {
+  z-index: 1;
+  transform-origin: 8px 8px;
+  transition:
+    translate 1.1s cubic-bezier(0.45, 0, 0.2, 1),
+    scale 0.4s ease;
+}
+.pointer[data-press] {
+  animation: press 0.45s ease-in-out;
+}
+@keyframes press {
+  40% {
+    scale: 0.92;
   }
 }
 @keyframes bob {
@@ -308,24 +273,6 @@
   .flip:hover {
     animation-play-state: paused;
   }
-  .pulse {
-    animation-name: pulse;
-    animation-duration: 5s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-  }
-  .tile {
-    animation-name: lit;
-    animation-duration: 5s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-  }
-  .pointer {
-    animation-name: browse;
-    animation-duration: 12s;
-    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
-    animation-iteration-count: infinite;
-  }
   .pill {
     animation-name: bob;
     animation-duration: 6s;
@@ -335,11 +282,15 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .spoke,
-  .dot,
-  .number,
-  .milestone,
-  .serviceTitle {
-    transition: none;
+  .trace,
+  .step,
+  .tile,
+  .pointer,
+  .service::after,
+  .service .serviceTitle,
+  .service .serviceText,
+  .service .fan,
+  .service .fanCard {
+    transition: none !important;
   }
 }

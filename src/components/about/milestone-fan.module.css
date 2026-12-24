@@ -1,0 +1,240 @@
+/*
+ * Six cards in a centred, symmetric fan. No card changes place: the chosen one grows
+ * around its own centre. --s scales the whole fan; below 1024px it scrolls sideways.
+ */
+.fan {
+  --s: clamp(0.62, tan(atan2(100vw, 580px)), 0.8);
+  --move: 0.7s cubic-bezier(0.65, 0, 0.15, 1);
+}
+.scroller {
+  margin-inline: -20px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.stage {
+  position: relative;
+  width: calc(1406px * var(--s));
+  height: calc(730px * var(--s));
+  margin-inline: auto;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 16px;
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f8f8f8;
+  color: var(--color-ink);
+  transition:
+    background-color 0.25s ease,
+    scale 0.25s ease;
+}
+.arrow:hover {
+  background: var(--color-line);
+}
+.arrow:active {
+  scale: 0.95;
+}
+.card {
+  position: absolute;
+  z-index: var(--level);
+  /* The point the fan turns about, 1180px below the middle cards */
+  top: calc(1490px * var(--s));
+  left: 50%;
+  width: 290px;
+  height: 420px;
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 28px;
+  background: #0f1013;
+  color: #fff;
+  transform-origin: 0 0;
+  transform: scale(var(--s)) rotate(var(--angle)) translateY(-1180px) translate(-50%, -50%);
+  transition:
+    width var(--move),
+    height var(--move),
+    z-index var(--move);
+}
+.card[data-open] {
+  width: 380px;
+  height: 540px;
+}
+/* Figma measures from the outer edge of the border */
+.face {
+  position: absolute;
+  inset: -6px;
+}
+.gray,
+.photo {
+  object-fit: cover;
+  transition: translate var(--move);
+}
+/* Both photos rise together, so the colour fades in exactly over the grey */
+.card[data-open] .gray,
+.card[data-open] .photo {
+  translate: 0 -22.2%;
+}
+.dark {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(15 16 19 / 0.85), rgb(15 16 19 / 0.45) 45%, rgb(15 16 19 / 0.25)),
+    rgb(15 16 19 / 0.35);
+  transition: background-color 0.3s ease;
+}
+.card:not([data-open]):hover .dark {
+  background-color: rgb(15 16 19 / 0.1);
+}
+/* Each milestone has its own colour. Only CityCard's is in Figma */
+.color {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--color));
+  opacity: 0;
+  transition: opacity var(--move);
+}
+.card[data-open] .color {
+  opacity: 1;
+}
+.tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgb(var(--color) / 0.55),
+    rgb(var(--color) / 0.05) 25.8%,
+    rgb(var(--color) / 0.15) 36.2%,
+    rgb(var(--color) / 0.94) 73.1%,
+    rgb(var(--color)) 76.7%
+  );
+}
+
+/* One number for both states: 144px, shown at 64px while the card is closed */
+.number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 144px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transform-origin: 0 0;
+  transform: translate(24px, 22px) scale(0.4444);
+  transition: transform var(--move);
+}
+.card[data-side="right"] .number {
+  transform: translate(calc(264px - 44.44%), 22px) scale(0.4444);
+}
+.card[data-open] .number {
+  transform: translate(26px, 24px) scale(1);
+}
+
+.name {
+  position: absolute;
+  top: 98px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.left {
+  left: 28px;
+  width: 100px;
+}
+.right {
+  left: 156px;
+  width: 106px;
+  text-align: right;
+}
+.card:not([data-open])[data-side="left"] .left,
+.card[data-side="right"] .right {
+  opacity: 1;
+  transition: opacity 0.35s ease 0.35s;
+}
+
+.contactless {
+  position: absolute;
+  top: 44px;
+  right: 26px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.text {
+  position: absolute;
+  bottom: 32px;
+  left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 316px;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 0.2s ease,
+    translate 0s 0.2s;
+}
+.text h3 {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 40px;
+}
+.text p {
+  font-size: 21px;
+  line-height: 29px;
+  opacity: 0.88;
+}
+.card[data-open] .contactless,
+.card[data-open] .text {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.45s ease 0.35s,
+    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+}
+
+.hit {
+  position: absolute;
+  inset: -6px;
+  border-radius: 28px;
+}
+.card[data-open] .hit {
+  pointer-events: none;
+}
+.hit:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: -9px;
+}
+
+@media (width >= 1024px) {
+  .fan {
+    --s: min(1, tan(atan2(100vw, 1440px)));
+  }
+  .scroller {
+    margin-inline: 0;
+    overflow: visible;
+  }
+  .stage {
+    width: auto;
+  }
+  .arrow {
+    width: 56px;
+    height: 56px;
+  }
+  .text p {
+    font-size: 18px;
+    line-height: 27px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card * {
+    transition: none !important;
+  }
+}

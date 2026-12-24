@@ -11,7 +11,7 @@ const logo = (name: string, width: number, height: number) => (
 
 type Partner = {
   name: string;
-  tagline?: string;
+  tagline: string;
   industry: string;
   about: string;
   gradient: [string, string];
@@ -20,14 +20,6 @@ type Partner = {
 };
 
 const partners: Partner[] = [
-  {
-    name: "MPay",
-    tagline: "Powering everyday digital payments",
-    industry: "Fintech & Digital Payments",
-    about: "Mobile wallet for everyday payments, transfers and bills in Azerbaijan.",
-    gradient: ["#4193cf", "#1f5f94"],
-    logo: logo("mpay.svg", 101.19, 40),
-  },
   {
     name: "Apple Pay",
     tagline: "Enabling effortless digital transactions",
@@ -51,6 +43,8 @@ const partners: Partner[] = [
   },
   {
     name: "Huawei",
+    // Figma leaves this line empty; written to match the others
+    tagline: "Enabling seamless mobile payments",
     industry: "Technology & Electronics",
     about: "Global technology company building devices, networks and cloud services.",
     gradient: ["#cf0a2c", "#9e0720"],
@@ -63,6 +57,14 @@ const partners: Partner[] = [
     about: "Card-based payments for public transport and city services.",
     gradient: ["#0263cc", "#013f8a"],
     logo: logo("citycard.svg", 162.5, 40),
+  },
+  {
+    name: "MPay",
+    tagline: "Powering everyday digital payments",
+    industry: "Fintech & Digital Payments",
+    about: "Mobile wallet for everyday payments, transfers and bills in Azerbaijan.",
+    gradient: ["#4193cf", "#1f5f94"],
+    logo: logo("mpay.svg", 101.19, 40),
   },
   {
     name: "PASHA Insurance",
@@ -146,7 +148,7 @@ export function PartnerWall() {
         {partners.map((partner, index) => (
           <li
             key={partner.name}
-            className={`enter relative h-[178px] [perspective:900px] lg:h-60 lg:border-line lg:[&:not(:nth-child(5n))]:border-r lg:[&:nth-child(-n+5)]:border-b ${
+            className={`enter relative h-[178px] [perspective:900px] lg:h-60 lg:overflow-clip lg:border-line lg:[&:not(:nth-child(5n))]:border-r lg:[&:nth-child(-n+5)]:border-b ${
               industry === everything || industry === partner.industry ? "" : "max-lg:hidden"
             }`}
             style={{ "--from-y": "16px", "--dur": "0.55s", "--delay": `${index * 0.05}s` } as CSSProperties}
@@ -157,7 +159,7 @@ export function PartnerWall() {
                   <span className="max-lg:[zoom:0.6]">{partner.logo}</span>
                 </span>
                 <span className="flex min-h-14 items-center px-3 text-xs/4 lg:min-h-0 lg:items-start lg:justify-center lg:px-0 lg:text-center lg:text-sm/5 lg:font-medium lg:text-muted">
-                  {partner.tagline ?? <span className="lg:invisible">{partner.name}</span>}
+                  {partner.tagline}
                 </span>
               </div>
               <div
