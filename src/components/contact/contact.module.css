@@ -25,7 +25,7 @@
   mask: url(/contact/dial.svg) center / contain no-repeat;
 }
 .sweep {
-  background: conic-gradient(transparent 0deg, #fff 120deg, transparent 126deg);
+  background: conic-gradient(transparent 0deg, var(--color-brand) 120deg, transparent 126deg);
   animation: sweep 12s linear infinite;
 }
 @keyframes sweep {

@@ -20,7 +20,7 @@ export default function ContactPage() {
         <PageHero
           title="Write to us or drop by the office"
           text="Ready to help your business grow faster? Let’s talk about how we can help."
-          art="/contact/mailbox.webp"
+          art="/contact/phone.webp"
           artClassName="max-sm:right-[-12px] max-sm:bottom-[205px] max-sm:left-auto max-sm:h-[250px] max-sm:w-[252px] max-sm:[mask-image:linear-gradient(#000_72%,transparent)]"
         />
         <ContactCards />

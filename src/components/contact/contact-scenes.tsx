@@ -8,17 +8,17 @@ export function SalesScene() {
   const { ref, step } = useCycle<HTMLDivElement>(5, 1500);
   const answered = step < 3;
   const typing = step === 4;
-  const answer = "absolute top-0 right-0 flex h-11 items-center rounded-[18px] rounded-br-[5px] bg-white px-4 text-night";
+  const answer = "absolute top-0 right-0 flex h-11 items-center rounded-[18px] rounded-br-[5px] bg-brand px-4 text-white";
   return (
     <div ref={ref} className="flex h-full flex-col gap-3.5 px-9 pt-11 text-sm/5 font-medium">
-      <p className="flex h-[46px] items-center self-start rounded-[18px] rounded-bl-[5px] border border-white/10 bg-white/8 px-4 whitespace-nowrap text-white/86">
+      <p className="flex h-[46px] items-center self-start rounded-[18px] rounded-bl-[5px] border border-[#e3e6e9] bg-white px-4 whitespace-nowrap text-ink">
         Can we accept Apple Pay in our store?
       </p>
       <div className="relative h-11">
         <p className={`${answer} transition duration-500 ease-out ${answered ? "" : "translate-y-2 opacity-0"}`}>Sure! Let’s set it up together.</p>
         <span className={`${answer} gap-1 transition-opacity duration-300 ${typing ? "" : "opacity-0"}`}>
           {[0, 1, 2].map((dot) => (
-            <span key={dot} className={`${css.dot} size-1.5 rounded-full bg-night`} style={{ animationDelay: `${dot * 0.16}s` }} />
+            <span key={dot} className={`${css.dot} size-1.5 rounded-full bg-white`} style={{ animationDelay: `${dot * 0.16}s` }} />
           ))}
         </span>
       </div>
@@ -30,12 +30,12 @@ export function SalesScene() {
 export function SupportScene() {
   return (
     <div className="absolute top-0 left-1/2 h-[212px] w-[400px] -translate-x-1/2 overflow-hidden">
-      <span className="absolute top-[-10px] left-[78px] size-[244px] rounded-full border border-white/7" />
-      <span className={`${css.dial} absolute top-[21px] left-[109px] size-[182px] bg-white/20`}>
+      <span className="absolute top-[-10px] left-[78px] size-[244px] rounded-full border border-[#e3e6e9]" />
+      <span className={`${css.dial} absolute top-[21px] left-[109px] size-[182px] bg-dot`}>
         <span className={`${css.sweep} absolute inset-0`} />
       </span>
-      <span className="absolute top-[68px] left-[156px] flex size-[88px] items-center justify-center rounded-full border border-white/14 bg-white/6">
-        <span className="size-10 bg-white" style={{ mask: "url(/contact/headphones.svg) center / contain no-repeat" }} />
+      <span className="absolute top-[68px] left-[156px] flex size-[88px] items-center justify-center rounded-full border border-[#e3e6e9] bg-white">
+        <span className="size-10 bg-brand" style={{ mask: "url(/contact/headphones.svg) center / contain no-repeat" }} />
       </span>
     </div>
   );
@@ -56,7 +56,7 @@ const blocks = [0, 1, 2]
     const [x, y, h] = [i * 2 + 0.2, j * 2 + 0.2, heights[i][j]];
     const [right, front] = [x + 1.4, y + 1.4];
     const office = i === 1 && j === 1;
-    const [top, left, side] = office ? ["#fff", "#b9bac2", "#7d7e89"] : ["#34343d", "#26262e", "#1d1c23"];
+    const [top, left, side] = office ? ["#9be0e5", "#4dbdc6", "#37a0a9"] : ["#fff", "#f1f3f5", "#e4e7eb"];
     return {
       key: `${i}${j}`,
       office,
@@ -75,23 +75,23 @@ export function OfficeScene() {
   return (
     <div className="absolute top-0 left-1/2 h-[214px] w-[400px] -translate-x-1/2">
       <svg viewBox="0 0 400 214" fill="none" className="size-full">
-        <path d={streets} stroke="#fff" strokeOpacity=".09" />
+        <path d={streets} stroke="#e0e3e7" />
         {blocks.map(({ key, office, faces }) => (
-          <g key={key} stroke={office ? undefined : "#fff"} strokeOpacity=".14" strokeLinejoin="round">
+          <g key={key} stroke={office ? undefined : "#d5d8dc"} strokeLinejoin="round">
             {faces.map(({ fill, d }) => (
               <path key={fill} d={d} fill={fill} />
             ))}
           </g>
         ))}
-        <ellipse className={css.shadow} cx="200" cy="81" rx="13" ry="6.5" fill="#141318" fillOpacity=".28" />
+        <ellipse className={css.shadow} cx="200" cy="81" rx="13" ry="6.5" fill="#005687" fillOpacity=".28" />
         <g className={css.pin}>
-          <path d="M200 82C192 73 168 64 168 42A32 32 0 1 1 232 42C232 64 208 73 200 82Z" fill="#fff" fillOpacity=".12" />
-          <path d={pin} fill="#141318" stroke="#141318" strokeWidth="5" strokeLinejoin="round" />
-          <path d={pin} fill="#fff" />
-          <circle cx="200" cy="42" r="8" fill="#141318" />
+          <path d="M200 82C192 73 168 64 168 42A32 32 0 1 1 232 42C232 64 208 73 200 82Z" fill="#4dbdc6" fillOpacity=".2" />
+          <path d={pin} fill="#fff" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
+          <path d={pin} fill="#005687" />
+          <circle cx="200" cy="42" r="8" fill="#fff" />
         </g>
       </svg>
-      <span className="absolute inset-x-0 bottom-0 h-[54px] bg-linear-to-b from-night/0 to-night transition-opacity duration-500 group-hover:opacity-60" />
+      <span className="absolute inset-x-0 bottom-0 h-[54px] bg-linear-to-b from-surface/0 to-surface" />
     </div>
   );
 }
@@ -103,21 +103,21 @@ export function CallScene() {
   const { ref, step } = useCycle<HTMLDivElement>(36, 1000);
   return (
     <div ref={ref} className="absolute top-[42px] left-1/2 h-[102px] w-[328px] -translate-x-1/2">
-      <span className="absolute inset-x-10 top-0 h-[61px] rounded-full border border-white/7" />
-      <span className="absolute inset-x-5 top-3 h-[67px] rounded-full border border-white/10 bg-[#19181e]" />
-      <div className="absolute inset-x-0 top-[26px] flex h-[76px] items-center rounded-full border border-white/14 bg-[#26252c] pr-6 pl-[11px]">
-        <span className="flex size-[52px] items-center justify-center rounded-full bg-white">
-          <span className="size-6 bg-night" style={{ mask: "url(/contact/phone.svg) center / contain no-repeat" }} />
+      <span className="absolute inset-x-10 top-0 h-[61px] rounded-full border border-[#e3e6e9]" />
+      <span className="absolute inset-x-5 top-3 h-[67px] rounded-full border border-[#e3e6e9] bg-[#fbfcfc]" />
+      <div className="absolute inset-x-0 top-[26px] flex h-[76px] items-center rounded-full border border-[#e3e6e9] bg-white pr-6 pl-[11px]">
+        <span className="flex size-[52px] items-center justify-center rounded-full bg-brand">
+          <span className="size-6 bg-white" style={{ mask: "url(/contact/phone.svg) center / contain no-repeat" }} />
         </span>
-        <span className="ml-3.5 flex grow flex-col text-white">
+        <span className="ml-3.5 flex grow flex-col text-ink-strong">
           <span className="text-base/6 font-medium">Payriff</span>
-          <span className="text-sm/5 text-white/64 tabular-nums">00:{24 + step}</span>
+          <span className="text-sm/5 text-muted tabular-nums">00:{24 + step}</span>
         </span>
         <span className="flex h-10 items-center gap-1">
           {voice.map((height, index) => (
             <span
               key={index}
-              className={`${css.voice} w-[3px] rounded-full bg-white ${index < 8 ? "" : "opacity-30"}`}
+              className={`${css.voice} w-[3px] rounded-full bg-brand ${index < 8 ? "" : "opacity-30"}`}
               style={{ height, animationDelay: `${((index * 7) % 13) * -0.17}s` }}
             />
           ))}
