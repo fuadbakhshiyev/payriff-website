@@ -80,7 +80,7 @@ Add `data-reveal=""` to an element; nothing else is needed.
 
 ### 3.3 Wave backgrounds: `LiveWaves`
 
-On the homepage: Borderless commerce, Payout, CityCard, Oneclick and all Solutions cards. Elsewhere: the Contact and Privacy heroes, and the background of the Solutions pages.
+On the homepage: Borderless commerce, Payout, CityCard, Oneclick and all Solutions cards. Elsewhere: the Privacy hero, and the background of the Solutions pages.
 
 The SVG exported from Figma is loaded with `fetch`, its paths are parsed, and they are redrawn on a canvas every frame.
 
@@ -223,8 +223,8 @@ Times are in seconds. `useCycle` runs only while the element is on screen. Where
 
 | Where | What happens | Technique and timing |
 |---|---|---|
-| Hero light rays | Opacity between 1 and 0.6 | 9, `ease-in-out`, infinite |
-| Hero 3D image | Rises 32px | 1.2, `cubic-bezier(.16,1,.3,1)`, once |
+| Hero light rays (also Contact) | Opacity between 1 and 0.6 | 9, `ease-in-out`, infinite |
+| Hero 3D image (also Contact) | Rises 32px | 1.2, `cubic-bezier(.16,1,.3,1)`, once |
 | Resources, 13 icons | Stand still; on card hover (or keyboard focus) the layers replay the Figma keyframes once, up to 1.8 s. On touch screens once, on arrival | Inline SVG + CSS, `resources/icon-card.tsx` sets `data-playing` |
 | Resources card row, hover | The card turns over to its coloured side, where the icon plays | `rotateY` transition 0.7s, `merchant-resources.module.css` |
 | Resources card row | Mouse dragging | Pointer Events, `resources/use-drag-scroll.ts` |
@@ -233,8 +233,12 @@ Times are in seconds. `useCycle` runs only while the element is on screen. Where
 
 | Where | What happens | Technique and timing |
 |---|---|---|
-| Heroes | Waves | `LiveWaves` |
-| Contact cards, hover | Lift by 3px; the icon becomes filled | 0.3 |
+| Privacy hero | Waves | `LiveWaves` |
+| Card: sales | Question, typing dots, answer | `useCycle`, 5 steps of 1.5 s; dots 1 s |
+| Card: support | A light travels around the 24-hour dial (the ticks are a CSS mask) | `sweep`, 12 s, `linear`, infinite |
+| Card: visit | The pin floats 6px above the office; its shadow shrinks with it | `pin` and `shadow`, 4 s, `ease-in-out` |
+| Card: call | The call clock runs, the voice bars move | `useCycle`, 1 s; `voice` 1.7 s, bars out of step |
+| Cards, hover | A soft light rises from the lower edge, the arrow button turns white | `opacity` 0.5, colours 0.3 |
 | Form errors | Come in from 4px above | 0.3, `ease-out` |
 | Privacy table of contents | Colour of the active item, smooth scroll | 0.3 |
 
@@ -245,7 +249,6 @@ Times are in seconds. `useCycle` runs only while the element is on screen. Where
 | Dark panel | A new payment arrives on top of the stack; the others move down and fade | `useCycle`, 5 steps of 2.6 s; CSS transitions on `transform` 0.9, `opacity` 0.7 |
 | Form, and each sign-up step | Rises 12px and fades in | `rise`, 0.6 |
 | Error messages | Rise and fade in | `rise`, 0.3 |
-| Sign-up progress bar | Fills from the left | 0.5, `ease-out` |
 | Password rules | A check mark is drawn when a rule is met | `stroke-dashoffset`, 0.3 |
 
 ### 4.4 Oneclick, CityCard, Mobile app (`products/products.module.css`)
