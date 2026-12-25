@@ -9,7 +9,63 @@
     transform: translateY(-4px);
   }
 }
+/* Card scenes */
+.dot {
+  animation: dot 1s ease-in-out infinite;
+}
+@keyframes dot {
+  50% {
+    opacity: 0.35;
+    transform: translateY(-3px);
+  }
+}
+/* Ticks cut out of a turning light */
+.dial {
+  overflow: hidden;
+  mask: url(/contact/dial.svg) center / contain no-repeat;
+}
+.sweep {
+  background: conic-gradient(transparent 0deg, #fff 120deg, transparent 126deg);
+  animation: sweep 12s linear infinite;
+}
+@keyframes sweep {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.pin {
+  animation: pin 4s ease-in-out infinite;
+}
+@keyframes pin {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shadow 4s ease-in-out infinite;
+}
+@keyframes shadow {
+  50% {
+    transform: scale(0.72);
+    opacity: 0.6;
+  }
+}
+.voice {
+  animation: voice 1.7s ease-in-out infinite;
+}
+@keyframes voice {
+  50% {
+    transform: scaleY(0.4);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .dot,
+  .sweep,
+  .pin,
+  .shadow,
+  .voice,
   .error {
     animation-name: none;
   }
