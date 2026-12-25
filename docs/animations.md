@@ -238,7 +238,7 @@ Times are in seconds. `useCycle` runs only while the element is on screen. Where
 | Card: support | A light travels around the 24-hour dial (the ticks are a CSS mask) | `sweep`, 12 s, `linear`, infinite |
 | Card: visit | The pin floats 6px above the office; its shadow shrinks with it | `pin` and `shadow`, 4 s, `ease-in-out` |
 | Card: call | The call clock runs, the voice bars move | `useCycle`, 1 s; `voice` 1.7 s, bars out of step |
-| Cards, hover | A soft light rises from the lower edge, the arrow button turns white | `opacity` 0.5, colours 0.3 |
+| Cards, hover | The arrow button turns teal | Colours 0.3 |
 | Form errors | Come in from 4px above | 0.3, `ease-out` |
 | Privacy table of contents | Colour of the active item, smooth scroll | 0.3 |
 
