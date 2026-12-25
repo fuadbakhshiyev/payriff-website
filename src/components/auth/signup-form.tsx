@@ -76,22 +76,9 @@ export function SignupForm() {
 
   return (
     <div className={`${styles.rise} flex flex-col gap-8`}>
-      <div className="flex flex-col gap-6">
-        <div className="flex items-center gap-3">
-          {steps.map(({ title }, index) => (
-            <span key={title} className="h-1 grow overflow-hidden rounded-full bg-line">
-              <span className={`block h-full origin-left rounded-full bg-brand transition-transform duration-500 ease-out ${index <= step ? "" : "scale-x-0"}`} />
-            </span>
-          ))}
-          <span className="text-sm/5 text-muted tabular-nums">
-            <span className="sr-only">Step </span>
-            {step + 1} / {steps.length}
-          </span>
-        </div>
-        <div key={step} className={`${styles.rise} flex flex-col gap-2`}>
-          <h1 className="text-[32px]/10 font-medium lg:text-[40px]/[48px]">{steps[step].title}</h1>
-          <p className="text-base/6 text-muted">{steps[step].text}</p>
-        </div>
+      <div key={step} className={`${styles.rise} flex flex-col gap-2`}>
+        <h1 className="text-[32px]/10 font-medium lg:text-[40px]/[48px]">{steps[step].title}</h1>
+        <p className="text-base/6 text-muted">{steps[step].text}</p>
       </div>
 
       <form ref={form} method="post" noValidate onSubmit={submit}>
